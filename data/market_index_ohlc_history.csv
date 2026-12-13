@@ -471,6 +471,7 @@ date,index_code,index_name,open,high,low,close,ohlc_source,ohlc_available,volume
 20261110,TPEX,TPEx,325.41,338.52,325.41,332.97,https://www.tpex.org.tw/www/zh-tw/indexInfo/inx?date=115/11&response=json,True,1041134419.0,208091965112.0,937825.0,https://www.tpex.org.tw/openapi/v1/tpex_daily_trading_index,True
 20261111,TPEX,TPEx,333.39,344.11,333.05,344.11,https://www.tpex.org.tw/www/zh-tw/indexInfo/inx?date=115/11&response=json,True,959650263.0,201347670714.0,875656.0,https://www.tpex.org.tw/openapi/v1/tpex_daily_trading_index,True
 20261112,TPEX,TPEx,344.58,352.57,335.11,335.73,https://www.tpex.org.tw/www/zh-tw/indexInfo/inx?date=115/11&response=json,True,1340914343.0,275942191614.0,1191664.0,https://www.tpex.org.tw/openapi/v1/tpex_daily_trading_index,True
+20261211,TPEX,TPEx,306.38,306.38,289.47,290.7,https://www.tpex.org.tw/www/zh-tw/indexInfo/inx?date=115/12&response=json,True,,,,,False
 20170202,TWSE,TAIEX,9502.25,9521.34,9413.77,9428.97,https://www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20250201&response=json,True,,,,,False
 20170203,TWSE,TAIEX,9450.06,9478.01,9423.93,9455.56,https://www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20250201&response=json,True,,,,,False
 20170206,TWSE,TAIEX,9467.67,9548.68,9467.67,9538.01,https://www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20250201&response=json,True,,,,,False
@@ -1005,3 +1006,4 @@ date,index_code,index_name,open,high,low,close,ohlc_source,ohlc_available,volume
 20261110,TWSE,TAIEX,42130.33,43135.92,41930.03,42711.92,https://www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20261101&response=json,True,12827159729.0,1034012240502.0,4808093.0,https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261101&response=json,True
 20261111,TWSE,TAIEX,43135.76,44257.15,42708.05,44257.15,https://www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20261101&response=json,True,11518562054.0,876295459349.0,3928796.0,https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261101&response=json,True
 20261112,TWSE,TAIEX,44180.46,44525.24,42943.5,43091.87,https://www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20261101&response=json,True,13624025071.0,1056842457091.0,5191586.0,https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261101&response=json,True
+20261211,TWSE,TAIEX,37758.85,37758.85,36743.82,36814.39,https://www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20261201&response=json,True,11750564814.0,619678527784.0,5764718.0,https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261201&response=json,True
