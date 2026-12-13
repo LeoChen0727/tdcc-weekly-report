@@ -55,6 +55,31 @@ def test_price_snapshot_and_derived_history_are_separate_transactions():
     assert not runner.allowed_path("price_history", "output/latest/official_daily_price_latest.csv", "20261211")
 
 
+@pytest.mark.parametrize("proof", [
+    {"target_date": "20261211", "access_mode": "historical_unavailable", "latest_rows": 0},
+    {"target_date": "20261210", "access_mode": "live_current_endpoints", "latest_rows": 42},
+    {"target_date": "20261211", "latest_rows": 42},
+])
+def test_abnormal_unavailable_or_wrong_date_never_reaches_publication(tmp_path, monkeypatch, proof):
+    monkeypatch.setattr(runner, "market_target", lambda *args: "20261211")
+    monkeypatch.setattr(runner, "command", lambda *args, **kwargs: json.dumps(proof))
+    monkeypatch.setattr(runner, "changed_paths", lambda *args: pytest.fail("unavailable transaction reached staging"))
+    with pytest.raises(ValueError, match="requires exact-target raw sources"):
+        runner.collect(tmp_path, "abnormal")
+
+
+@pytest.mark.parametrize("access_mode", ["live_current_endpoints", "exact_target_bundle_replay"])
+@pytest.mark.parametrize("latest_rows", [0, 42])
+def test_abnormal_complete_source_allows_true_empty_or_nonempty_result(tmp_path, monkeypatch, access_mode, latest_rows):
+    proof = {"target_date": "20261211", "access_mode": access_mode, "latest_rows": latest_rows}
+    monkeypatch.setattr(runner, "market_target", lambda *args: "20261211")
+    monkeypatch.setattr(runner, "command", lambda *args, **kwargs: json.dumps(proof))
+    monkeypatch.setattr(runner, "changed_paths", lambda *args: [])
+    result = runner.collect(tmp_path, "abnormal")
+    assert result["status"] == "validated"
+    assert result["official_source_evidence"]["abnormal_collection"] == proof
+
+
 def init_repository(root):
     root.mkdir()
     runner.git(root, "init", "-b", "main")

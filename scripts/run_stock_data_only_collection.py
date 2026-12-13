@@ -205,7 +205,11 @@ def collect(root: Path, component: str) -> dict:
             target_path.parent.mkdir(parents=True, exist_ok=True)
             target_path.write_bytes(source.read_bytes())
         elif component == "abnormal":
-            run("scripts/fetch_market_abnormal_status.py", "--target-date", target)
+            proof = json.loads(run("scripts/fetch_market_abnormal_status.py", "--target-date", target))
+            source_evidence["abnormal_collection"] = proof
+            require(proof.get("target_date") == target
+                    and proof.get("access_mode") in {"live_current_endpoints", "exact_target_bundle_replay"},
+                    "market abnormal requires exact-target raw sources; historical_unavailable is not a collection")
         elif component == "index":
             run("scripts/update_market_index_history.py", "--target-date", target, "--months", "1")
             proof = read_json(root, "output/latest/market_index_source_status_latest.json")

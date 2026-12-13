@@ -22,6 +22,11 @@ DGPA 當日臨時休市規則判斷。此適配器不更動正式 Daily Full／P
 都停止該筆發布。原子 Git commit 包含來源交易的完整檔案；不修改
 `data_freshness_latest.csv`、model readiness、舊報告或 PDF。
 
+異常交易來源只接受完整原始 bundle 的 `live_current_endpoints` 或
+`exact_target_bundle_replay`。`historical_unavailable` 僅是不可取得的證據，不是收集
+成功，不得發布空白 latest 覆蓋既有真實快照；完整來源確認當日無異常列時，則允許
+真正的空結果。既有 snapshot 必須保留原日期，不能改標成新目標日。
+
 Apps Script 的十個指定 handler 保留無參數宣告與手動路徑。定時事件辨識必須是
 函式第一個分支 `arguments[0] && arguments[0].triggerUid`：Daily／TDCC 改向純資料
 family；其餘分析、舊 repair 與 poll/resume handler 直接 return。event 原樣保留。
