@@ -1,15 +1,15 @@
 # Monthly Revenue History Data Layer
 
-- generated_at: `2026-11-12 19:33:00 Asia/Taipei`
+- generated_at: `2026-12-14 05:34:13 Asia/Taipei`
 - history_id: `monthly_revenue_history`
 - history_version: `official_mops_monthly_revenue_v1`
 - source_kind: `official_mops_current_monthly_revenue_openapi;official_mops_static_monthly_revenue_html_conservative_available_date_v1`
 - source_fetch_mode: `official_current_sources`
-- latest_build_rows: `1973`
-- total_history_rows: `58906`
-- unique_stocks: `1993`
+- latest_build_rows: `1977`
+- total_history_rows: `60883`
+- unique_stocks: `1996`
 - revenue_period_min: `202405`
-- revenue_period_max: `202610`
+- revenue_period_max: `202611`
 - allowed_use: save full-market official monthly revenue rows and join research rows where `source_table_date <= signal_date`.
 - forbidden_use: do not label older historical signals with the latest saved revenue period; formal model gates require sufficient coverage audit and promotion.
 - current_limitation: the current official OpenAPI returns the latest available revenue period only; older periods require validated historical backfill or accumulation over future runs.
@@ -20,8 +20,8 @@
 
 | market | source_market_name | raw_rows | standardized_rows | status |
 | --- | --- | --- | --- | --- |
-| listed | TWSE | 1076 | 1076 | ok |
-| otc | TPEX | 897 | 897 | ok |
+| listed | TWSE | 1077 | 1077 | ok |
+| otc | TPEX | 900 | 900 | ok |
 
 ## Period Coverage
 
@@ -57,6 +57,7 @@
 | 202608 | 1978 | 1978 | 20260917 |
 | 202609 | 1981 | 1981 | 20261017 |
 | 202610 | 1973 | 1973 | 20261112 |
+| 202611 | 1977 | 1977 | 20261213 |
 
 ## Market Coverage
 
@@ -122,16 +123,18 @@
 | 202609 | otc | 893 | 893 |
 | 202610 | listed | 1076 | 1076 |
 | 202610 | otc | 897 | 897 |
+| 202611 | listed | 1077 | 1077 |
+| 202611 | otc | 900 | 900 |
 
 ## Numerical Anomaly Labels
 
 | revenue_numerical_anomaly_reason | rows |
 | --- | --- |
-| latest_revenue_yoy_abs_ge_300pct | 853 |
-| latest_revenue_yoy_abs_ge_300pct;cumulative_revenue_yoy_abs_ge_500pct | 428 |
-| cumulative_revenue_yoy_abs_ge_500pct | 166 |
-| monthly_revenue_negative | 68 |
-| latest_revenue_yoy_abs_ge_300pct;monthly_revenue_negative | 11 |
+| latest_revenue_yoy_abs_ge_300pct | 893 |
+| latest_revenue_yoy_abs_ge_300pct;cumulative_revenue_yoy_abs_ge_500pct | 437 |
+| cumulative_revenue_yoy_abs_ge_500pct | 175 |
+| monthly_revenue_negative | 72 |
+| latest_revenue_yoy_abs_ge_300pct;monthly_revenue_negative | 15 |
 | cumulative_revenue_yoy_abs_ge_500pct;monthly_revenue_negative | 5 |
 | latest_revenue_yoy_abs_ge_300pct;cumulative_revenue_yoy_abs_ge_500pct;monthly_revenue_negative | 5 |
 
@@ -139,33 +142,33 @@
 
 | market | stock_id | stock_name | revenue_period | source_table_date | latest_revenue_yoy_pct | cumulative_revenue_yoy_pct | revenue_strong_flag | allowed_for_formal_historical_model_use |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| listed | 1101 | 台泥 | 202610 | 20261112 | 17.828006 | 4.934422 | False | False |
-| listed | 1102 | 亞泥 | 202610 | 20261112 | -6.903679 | -5.319492 | False | False |
-| listed | 1103 | 嘉泥 | 202610 | 20261112 | -5.221173 | -7.207669 | False | False |
-| listed | 1104 | 環泥 | 202610 | 20261112 | -11.234365 | -7.809065 | False | False |
-| listed | 1108 | 幸福 | 202610 | 20261112 | -4.477177 | -16.903699 | False | False |
-| listed | 1109 | 信大 | 202610 | 20261112 | -18.638988 | -18.995804 | False | False |
-| listed | 1110 | 東泥 | 202610 | 20261112 | 12.459846 | -8.936733 | False | False |
-| listed | 1201 | 味全 | 202610 | 20261112 | 4.430719 | -1.653794 | False | False |
-| listed | 1203 | 味王 | 202610 | 20261112 | -3.27594 | -7.656322 | False | False |
-| listed | 1210 | 大成 | 202610 | 20261112 | 14.580437 | 10.03117 | True | False |
-| listed | 1213 | 大飲 | 202610 | 20261112 | -1.290771 | 10.766247 | True | False |
-| listed | 1215 | 卜蜂 | 202610 | 20261112 | 13.354623 | 5.723204 | False | False |
-| listed | 1216 | 統一 | 202610 | 20261112 | 5.296872 | 4.348664 | False | False |
-| listed | 1217 | 愛之味 | 202610 | 20261112 | 9.039001 | 1.767747 | False | False |
-| listed | 1218 | 泰山 | 202610 | 20261112 | -28.839791 | -15.721247 | False | False |
-| listed | 1219 | 福壽 | 202610 | 20261112 | -24.001601 | -9.262818 | False | False |
-| listed | 1220 | 台榮 | 202610 | 20261112 | -14.912877 | -0.382589 | False | False |
-| listed | 1225 | 福懋油 | 202610 | 20261112 | -20.127223 | -4.120214 | False | False |
-| listed | 1227 | 佳格 | 202610 | 20261112 | -3.516646 | 6.510943 | False | False |
-| listed | 1229 | 聯華 | 202610 | 20261112 | 8.009832 | -3.69149 | False | False |
-| listed | 1231 | 聯華食 | 202610 | 20261112 | 1.620634 | 2.621951 | False | False |
-| listed | 1232 | 大統益 | 202610 | 20261112 | 33.415192 | 19.994366 | True | False |
-| listed | 1233 | 天仁 | 202610 | 20261112 | 2.888286 | 4.950846 | False | False |
-| listed | 1234 | 黑松 | 202610 | 20261112 | -15.19062 | -3.808644 | False | False |
-| listed | 1235 | 興泰 | 202610 | 20261112 | -69.252545 | -13.314591 | False | False |
-| listed | 1236 | 宏亞 | 202610 | 20261112 | -1.546374 | 4.294905 | False | False |
-| listed | 1256 | 鮮活果汁-KY | 202610 | 20261112 | 37.513998 | 38.087108 | True | False |
-| listed | 1301 | 台塑 | 202610 | 20261112 | 16.21025 | 0.954703 | False | False |
-| listed | 1303 | 南亞 | 202610 | 20261112 | 64.595095 | 30.510435 | True | False |
-| listed | 1304 | 台聚 | 202610 | 20261112 | 29.876508 | -1.931798 | True | False |
+| listed | 1101 | 台泥 | 202611 | 20261213 | 6.352391 | 5.070789 | False | False |
+| listed | 1102 | 亞泥 | 202611 | 20261213 | 10.539884 | -3.880604 | False | False |
+| listed | 1103 | 嘉泥 | 202611 | 20261213 | -9.75223 | -7.438962 | False | False |
+| listed | 1104 | 環泥 | 202611 | 20261213 | -4.700429 | -7.531915 | False | False |
+| listed | 1108 | 幸福 | 202611 | 20261213 | 0.5059 | -15.510315 | False | False |
+| listed | 1109 | 信大 | 202611 | 20261213 | -16.004419 | -18.731517 | False | False |
+| listed | 1110 | 東泥 | 202611 | 20261213 | 20.500233 | -6.572852 | True | False |
+| listed | 1201 | 味全 | 202611 | 20261213 | 6.80661 | -0.961075 | False | False |
+| listed | 1203 | 味王 | 202611 | 20261213 | 10.582916 | -6.12926 | False | False |
+| listed | 1210 | 大成 | 202611 | 20261213 | 12.095885 | 10.227855 | True | False |
+| listed | 1213 | 大飲 | 202611 | 20261213 | -3.140127 | 9.571047 | False | False |
+| listed | 1215 | 卜蜂 | 202611 | 20261213 | 7.316498 | 5.877203 | False | False |
+| listed | 1216 | 統一 | 202611 | 20261213 | 6.419476 | 4.519392 | False | False |
+| listed | 1217 | 愛之味 | 202611 | 20261213 | 16.933207 | 2.808841 | False | False |
+| listed | 1218 | 泰山 | 202611 | 20261213 | -31.792393 | -17.029793 | False | False |
+| listed | 1219 | 福壽 | 202611 | 20261213 | -19.111419 | -10.168772 | False | False |
+| listed | 1220 | 台榮 | 202611 | 20261213 | -9.985589 | -1.497626 | False | False |
+| listed | 1225 | 福懋油 | 202611 | 20261213 | -6.811965 | -4.361675 | False | False |
+| listed | 1227 | 佳格 | 202611 | 20261213 | 2.738178 | 6.118485 | False | False |
+| listed | 1229 | 聯華 | 202611 | 20261213 | -17.556002 | -5.156295 | False | False |
+| listed | 1231 | 聯華食 | 202611 | 20261213 | 3.976811 | 2.741352 | False | False |
+| listed | 1232 | 大統益 | 202611 | 20261213 | 41.978414 | 22.046615 | True | False |
+| listed | 1233 | 天仁 | 202611 | 20261213 | 4.434446 | 4.904526 | False | False |
+| listed | 1234 | 黑松 | 202611 | 20261213 | 0.548914 | -3.472511 | False | False |
+| listed | 1235 | 興泰 | 202611 | 20261213 | -18.933764 | -14.160093 | False | False |
+| listed | 1236 | 宏亞 | 202611 | 20261213 | 13.815664 | 5.006903 | False | False |
+| listed | 1256 | 鮮活果汁-KY | 202611 | 20261213 | 30.51195 | 37.596769 | True | False |
+| listed | 1301 | 台塑 | 202611 | 20261213 | 11.847824 | 1.860018 | False | False |
+| listed | 1303 | 南亞 | 202611 | 20261213 | 80.464864 | 34.949249 | True | False |
+| listed | 1304 | 台聚 | 202611 | 20261213 | 33.268632 | 0.882957 | True | False |
