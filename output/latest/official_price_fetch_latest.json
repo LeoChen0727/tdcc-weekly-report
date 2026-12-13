@@ -8,15 +8,15 @@
       "tpex_rows": 881,
       "twse_ok": true,
       "twse_rows": 1253,
-      "universe_rows": 2139
+      "universe_rows": 2136
     }
   ],
   "data_quality_note": "",
   "fetch_markdown_bytes": 2124,
   "fetch_markdown_path": "output/latest/official_price_fetch_latest.md",
-  "fetch_markdown_sha256": "67e0d25a87ac58cfbe8f9fae279a785c2dc8738211e0a315915a343387abad01",
+  "fetch_markdown_sha256": "ab0d24cd64cedcd32d0b1a616f07415d64a98bac1eb5d14ea388c320f812ec09",
   "full_market_ok": true,
-  "generated_at": "2026-12-14 05:34:13 Asia/Taipei",
+  "generated_at": "2026-12-14 06:16:04 Asia/Taipei",
   "is_target_date": true,
   "latest_price_bytes": 202831,
   "latest_price_path": "output/latest/official_daily_price_latest.csv",
