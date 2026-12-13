@@ -18,6 +18,50 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 from scripts import fetch_futures_options_indicators as fut
 
+
+@pytest.mark.parametrize("target_date,expected_months", [
+    ("", ["202610", "202611"]),
+    ("20261211", ["202611", "202612"]),
+])
+def test_vix_explicit_target_fetches_target_month_without_changing_legacy_default(monkeypatch, target_date, expected_months):
+    monkeypatch.setattr(fut, "latest_price_date", lambda: "20261112")
+    seen = []
+    def fetch_month(month):
+        seen.append(month)
+        return pd.DataFrame([{"date": month + "11", "taiwan_vix": 20.0, "source": "official_fixture"}]), {"yyyymm": month}
+    monkeypatch.setattr(fut, "fetch_vix_month_with_provenance", fetch_month)
+    frame, _ = fut.fetch_vix_history_with_provenance(months=2, target_date=target_date)
+    assert seen == expected_months
+    if target_date:
+        selected, _, observed = fut.filter_vix_candidate_exact_dates(frame, target_date, target_date)
+        assert observed == ["20261211"]
+        assert len(selected) == 1
+    else:
+        assert frame["date"].max() == "20261111"
+
+
+@pytest.mark.parametrize("window", [[], ["--start-date", "20261210", "--end-date", "20261210"]])
+def test_main_rejects_vix_month_anchor_without_matching_end_date(monkeypatch, window):
+    monkeypatch.setattr(sys, "argv", ["fetch_futures_options_indicators.py", *window, "--vix-target-date", "20261211"])
+    with pytest.raises(RuntimeError, match="matching --end-date"):
+        fut.main()
+
+
+def test_data_only_main_forwards_explicit_vix_target_month(monkeypatch, tmp_path):
+    _configure_io_roots(monkeypatch, tmp_path)
+    monkeypatch.setattr(fut, "rows_have_unique_keys", lambda *_: True)
+    monkeypatch.setattr(fut, "fetch_taifex_historical", lambda *args, **kwargs: (pd.DataFrame({"dummy": ["1"]}), {}))
+    seen = []
+    def stop_after_vix_request(months=6, *, target_date=""):
+        seen.append((months, target_date))
+        raise RuntimeError("stop before any publication")
+    monkeypatch.setattr(fut, "fetch_vix_history_with_provenance", stop_after_vix_request)
+    monkeypatch.setattr(sys, "argv", ["fetch_futures_options_indicators.py", "--start-date", "20261211", "--end-date", "20261211", "--vix-target-date", "20261211"])
+    with pytest.raises(RuntimeError, match="stop before any publication"):
+        fut.main()
+    assert seen == [(6, "20261211")]
+
+
 class _FakeResponse:
     def __init__(self, content: bytes):
         self.content = content

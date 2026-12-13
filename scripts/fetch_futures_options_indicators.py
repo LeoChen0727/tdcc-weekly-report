@@ -536,8 +536,8 @@ def fetch_vix_month(yyyymm: str) -> pd.DataFrame:
     return frame
 
 
-def fetch_vix_history_with_provenance(months: int = 6) -> tuple[pd.DataFrame, dict[str, Any]]:
-    latest = latest_price_date()
+def fetch_vix_history_with_provenance(months: int = 6, *, target_date: str = "") -> tuple[pd.DataFrame, dict[str, Any]]:
+    latest = parse_cli_date(target_date, "--vix-target-date") if target_date else latest_price_date()
     frames: list[pd.DataFrame] = []
     source_files: list[dict[str, Any]] = []
     for month_start in month_starts_back(latest, months):
@@ -829,6 +829,8 @@ def main() -> int:
     parser.add_argument("--start-date", default="")
     parser.add_argument("--end-date", default="")
     parser.add_argument("--require-exact-source-dates", action="store_true", default=True)
+    parser.add_argument("--vix-target-date", default="",
+                        help="Explicit source month anchor for data-only collection; must equal --end-date.")
     args = parser.parse_args()
 
     has_start_arg = args.start_date is not None and str(args.start_date) != ""
@@ -846,6 +848,10 @@ def main() -> int:
         start_date = ""
         end_date = ""
         requested_dates = []
+
+    vix_target = parse_cli_date(args.vix_target_date, "--vix-target-date") if args.vix_target_date else ""
+    if vix_target and (not historical_mode or vix_target != end_date):
+        raise RuntimeError("--vix-target-date requires an explicit window with matching --end-date")
 
     FO_DIR.mkdir(parents=True, exist_ok=True)
     RAW_DIR.mkdir(parents=True, exist_ok=True)
@@ -946,7 +952,10 @@ def main() -> int:
             status["sources"][source_name] = pending_source_status[source_name]
 
     try:
-        vix, vix_provenance = fetch_vix_history_with_provenance(months=6)
+        if vix_target:
+            vix, vix_provenance = fetch_vix_history_with_provenance(months=6, target_date=vix_target)
+        else:
+            vix, vix_provenance = fetch_vix_history_with_provenance(months=6)
         if historical_mode:
             vix, _, observed_vix_dates = filter_vix_candidate_exact_dates(
                 vix,

@@ -1,12 +1,12 @@
 # Futures / Options Source Status
 
-- generated_at: `2026-11-12 19:44:35 Asia/Taipei`
+- generated_at: `2026-12-14 06:25:19 Asia/Taipei`
 - overall_status: `ready`
 
 | source | status | rows | latest_date | message |
 | --- | --- | ---: | --- | --- |
-| institutional_fo | ok | 3 | 20261112 |  |
-| futures_contracts | ok | 66 | 20261112 |  |
-| options_call_put | ok | 30 | 20261112 |  |
-| put_call_ratio | ok | 21 | 20261112 |  |
-| taiwan_vix | ok | 69 | 20261112 |  |
+| institutional_fo | ok | 3 | 20261211 |  |
+| futures_contracts | ok | 69 | 20261211 |  |
+| options_call_put | ok | 30 | 20261211 |  |
+| put_call_ratio | ok | 1 | 20261211 |  |
+| taiwan_vix | ok | 1 | 20261211 |  |

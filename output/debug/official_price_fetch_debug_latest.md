@@ -1,6 +1,6 @@
 # Official Daily Price Fetch Report
 
-- generated_at: `2026-12-14 05:34:13 Asia/Taipei`
+- generated_at: `2026-12-14 06:16:04 Asia/Taipei`
 - target_date: `20261211`
 - saved_price_date: `20261211`
 - is_target_date: `True`
@@ -25,7 +25,7 @@
 
 - Start official daily price fetch target_date=20261211 max_seconds=480
 - ===== Fetch price for date 20261211 =====
-- Loaded universe rows=2139
+- Loaded universe rows=2136
 - Trying TWSE batch source=TWSE_RWD_JSON_MI_INDEX date=20261211
 - GET https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261211&type=ALLBUT0999&response=json -> status=200, chars=236781
 - TWSE_RWD_JSON_MI_INDEX: parsed TWSE rows=1253
