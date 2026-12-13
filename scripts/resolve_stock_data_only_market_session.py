@@ -61,6 +61,9 @@ def resolve(root: Path) -> dict:
 
     state = calendar.refresh_market_session_status(root, phase="preflight", write_files=False,
                                                    fetch_bytes=fetch)
+    annual = state.setdefault("official_sources", {}).setdefault("twse_annual_calendar", {})
+    annual.update(url=endpoint, adapter="data_only_year_specific_twse_table",
+                  raw_source_sha256=evidence.get("annual_calendar_raw_sha256", ""))
     if evidence is not None:
         evidence["market_session"] = state
     evidence["calendar_year"] = year
