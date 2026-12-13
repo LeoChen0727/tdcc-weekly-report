@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14 05:43:09 Asia/Taipei",
+  "generated_at": "2026-12-14 06:21:30 Asia/Taipei",
   "mode": "reconstructed_source_tail_gap",
   "requested_date": "20261211",
   "observed_dates": {
@@ -21,16 +21,16 @@
   "before_state": {
     "data/market_index_history.csv": {
       "tail_by_index": {
-        "TPEX": "20261112",
-        "TWSE": "20261112"
+        "TPEX": "20261211",
+        "TWSE": "20261211"
       },
       "future_rows": 0,
       "future_rows_sha256": "0f5570959b27bf658b75995ae74e702919cdaf85a79e5ce5fcea3cc3531cb60c"
     },
     "data/market_index_ohlc_history.csv": {
       "tail_by_index": {
-        "TPEX": "20261112",
-        "TWSE": "20261112"
+        "TPEX": "20261211",
+        "TWSE": "20261211"
       },
       "future_rows": 0,
       "future_rows_sha256": "1d1320b334317c72e6360d13460a405435f18d76914b47ff9b6390ad5c9da169"
@@ -63,21 +63,21 @@
     {
       "endpoint": "https://www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20261201&response=json",
       "params": {},
-      "fetched_at": "2026-12-14 05:43:07 Asia/Taipei",
+      "fetched_at": "2026-12-14 06:21:24 Asia/Taipei",
       "raw_sha256": "7dd45a7b6a01f2b97da64d5a30980dcbe693324d7025b8fc90f933c48b65a7e0",
       "normalized_sha256": "669b58d8bb8efc0dde79e278860d5634b48f0afdada933a9fdfa47765f61b041"
     },
     {
       "endpoint": "https://www.tpex.org.tw/www/zh-tw/indexInfo/inx?date=115/12&response=json",
       "params": {},
-      "fetched_at": "2026-12-14 05:43:08 Asia/Taipei",
+      "fetched_at": "2026-12-14 06:21:29 Asia/Taipei",
       "raw_sha256": "381675db9937fa559ce7631d481bb146b5bbaa01564e2e1fc870f365ff794a08",
       "normalized_sha256": "29b2871061f7984f39f55551cc8aa8de8767cf6e178fa039d2a1a2fd977483b6"
     },
     {
       "endpoint": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261201&response=json",
       "params": {},
-      "fetched_at": "2026-12-14 05:43:09 Asia/Taipei",
+      "fetched_at": "2026-12-14 06:21:30 Asia/Taipei",
       "raw_sha256": "257c47c3ab3d5a4f245505d59c18aeed4d8df2d8c3cf92c00ad003fcb8308bfb",
       "normalized_sha256": "ab34eae242599bbbcc62bea546093fad8016af4ba3c65e1abed68076a8036d6d"
     }
