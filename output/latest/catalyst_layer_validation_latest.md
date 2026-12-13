@@ -1,12 +1,12 @@
 # Catalyst Layer Validation
 
-- generated_at: `2026-11-12 19:45:38 Asia/Taipei`
+- generated_at: `2026-12-14 06:03:17 Asia/Taipei`
 - status: `pass`
-- schema_only: `False`
-- all_candidates_rows: `394`
-- catalyst_performance_rows: `3213`
-- catalyst_summary_rows: `21`
-- catalyst_needs_review_rows: `2`
+- schema_only: `True`
+- all_candidates_rows: ``
+- catalyst_performance_rows: ``
+- catalyst_summary_rows: ``
+- catalyst_needs_review_rows: ``
 
 ## Data Tables
 
@@ -14,7 +14,7 @@
 |---|---:|
 | theme_event_calendar | 1 |
 | company_theme_mapping | 28 |
-| quarterly_catalyst | 4155 |
-| event_catalyst_log | 4785 |
+| quarterly_catalyst | 4442 |
+| event_catalyst_log | 4787 |
 
 No validation errors.
