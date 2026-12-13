@@ -400,11 +400,18 @@ def volume_operation_execution_packet_suffix(row: pd.Series) -> str:
         value = "" if pd.isna(raw) else str(raw).strip()
         if not value:
             continue
+        label = field
+        if field == "row_action_status":
+            display = row.get("operation_status_zh", "")
+            value = "" if pd.isna(display) else str(display).strip()
+            if not value:
+                raise RuntimeError("volume breakout packet operation adapter missing operation_status_zh")
+            label = "操作狀態"
         if field in scheduled_dates:
             value = f"排定 {value}"
         elif field == "stop_reference_price":
             value = f"{value}（動態參考線，非成交價）"
-        parts.append(f"{field}={value}")
+        parts.append(f"{label}={value}")
     return " | " + " | ".join(parts) if parts else ""
 
 

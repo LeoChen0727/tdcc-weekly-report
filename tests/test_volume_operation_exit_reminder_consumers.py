@@ -172,6 +172,7 @@ def test_volume_packet_exposes_adapter_fields_and_scheduled_dates(monkeypatch) -
         stock_display="5678 確認股",
         pdf_section="confirmed_operation",
         row_action_status="confirmed_buy_candidate",
+        operation_status_zh="本日可買 / 已確認買入候選",
         buy_rank_eligible="True",
         entry_date="",
         entry_price="",
@@ -197,11 +198,44 @@ def test_volume_packet_exposes_adapter_fields_and_scheduled_dates(monkeypatch) -
     assert "stop_confirmed_days=4" in text
     assert "stop_confirmation_date=20261030" in text
     assert "holding_days=3" in text
-    assert "row_action_status=stop_exit_pending_next_open" in text
+    assert "操作狀態=操作中" in text
+    assert "row_action_status" not in text
+    assert "confirmed_buy_candidate" not in text
+    assert "buy_rank_eligible" not in text
     assert "entry_price=20" in text
     confirmed_text = text.split("full_confirmed_operation:", 1)[1].split("full_pending_confirmation:", 1)[0]
+    assert "操作狀態=本日可買 / 已確認買入候選" in confirmed_text
     assert "entry_price=" not in confirmed_text
     pd.testing.assert_frame_equal(frame, before)
+
+
+@pytest.mark.parametrize("model_id", V2_MODELS)
+@pytest.mark.parametrize("action,section,display", [
+    ("confirmed_buy_candidate", "confirmed_operation", "本日可買 / 已確認買入候選"),
+    ("active_operation", "active_operation", "操作中"),
+    ("stop_exit_pending_next_open", "active_operation", "操作中"),
+    ("empty_state", "active_operation", "操作中"),
+])
+def test_packet_action_display_consumes_adapter_label_without_mutation(
+    model_id: str, action: str, section: str, display: str
+) -> None:
+    row = operation_row(model_id, row_action_status=action, pdf_section=section,
+                        operation_status_zh=display)
+    before = row.copy(deep=True)
+    text = packet.volume_operation_execution_packet_suffix(row)
+    assert f"操作狀態={display}" in text
+    assert "row_action_status" not in text
+    assert "confirmed_buy_candidate" not in text
+    assert "entry_price=20" in text
+    assert "stop_reference_price=9.8765（動態參考線，非成交價）" in text
+    pd.testing.assert_series_equal(row, before)
+
+
+@pytest.mark.parametrize("display", ["", None, float("nan")])
+def test_packet_action_display_requires_supplied_label(display) -> None:
+    row = operation_row(V2_MODELS[0], operation_status_zh=display)
+    with pytest.raises(RuntimeError, match="operation_status_zh"):
+        packet.volume_operation_execution_packet_suffix(row)
 
 
 def pdf_adapter_frame(model_id: str) -> pd.DataFrame:
