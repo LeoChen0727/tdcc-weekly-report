@@ -1943,6 +1943,7 @@ def test_tdcc_corporate_action_ledger_registration_keeps_existing_apps_script_sc
         "repair_tdcc_monthly_history_gaps.yml", "individual_stock_data_refresh.yml",
         "tdcc_weekly.yml", "event_catalyst_update.yml", "weekly_theme_review.yml",
         "research_backtest_pipeline.yml",
+        "stock_data_only.yml",
     }
     assert validator.SCHEDULED_WORKFLOW_DISPATCHES == [
         ("triggerEventCatalystUpdate morning", {0, 1, 2, 3, 4, 5, 6}, 8 * 60 + 10),
@@ -1983,14 +1984,16 @@ def test_apps_script_morning_handler_and_price_gap_install_remove_hashes_are_sta
         ROOT / "tests" / "fixtures" / "evening_data_only_early_gas_hashes.json"
     )
     expected_hashes = json.loads(fixture.read_text(encoding="utf-8"))
-    actual_hashes = {
-        function_name: hashlib.sha256(
-            validate_apps_script_workflow_triggers.apps_script_function_body(function_name).encode(
-                "utf-8"
-            )
-        ).hexdigest()
-        for function_name in expected_hashes
-    }
+    actual_hashes = {}
+    for function_name in expected_hashes:
+        body = validate_apps_script_workflow_triggers.apps_script_function_body(function_name)
+        if function_name in validate_apps_script_workflow_triggers.SCHEDULED_DATA_ONLY_FUNCTIONS:
+            prefix = validate_apps_script_workflow_triggers.scheduled_data_only_guard(function_name)
+            assert body.startswith(prefix)
+            body = body[len(prefix):]
+        # The original manual path stays frozen; scheduled-event behavior has
+        # separate execution tests and must not revive the legacy repair chain.
+        actual_hashes[function_name] = hashlib.sha256(body.encode("utf-8")).hexdigest()
 
     assert actual_hashes == expected_hashes
 

@@ -19,6 +19,16 @@ Report artifact lineage manifest:
 
 - `config/report_artifact_lineage.csv`
 
+## 純資料收集的 CLI 呼叫關係
+
+`.github/workflows/stock_data_only.yml` 只透過
+`scripts/run_stock_data_only_collection.py` 協調獨立來源交易。
+runner 以 CLI 呼叫 `scripts/resolve_stock_data_only_market_session.py`，由
+`official_price_data` owner 執行限定年度的官方日曆／當日臨時休市判斷及原始行情確認；
+並以 CLI 呼叫 `scripts/validate_stock_data_only_tdcc.py`，由 `tdcc_weekly` owner
+驗證當期官方週次與完整資料快照。這兩個來源介面不產生模型、signal、排名或報告，
+不與 orchestrator 跨 owner import 業務函式。正式收集與發布僅由 main workflow 執行。
+
 ## Inventory Contract
 
 Every tracked root-level `*.py`, every tracked `scripts/**/*.py`, every tracked

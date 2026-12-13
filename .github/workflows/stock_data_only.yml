@@ -1,0 +1,126 @@
+name: Stock Data Only
+# Registered source write roots; the runner enforces exact per-source paths:
+# data/daily_price/ data/stock_price_history/ data/monthly_revenue_history/
+# data/warrant_daily/ data/market_abnormal_status/ data/futures_options/
+# data/market_index_history.csv data/market_index_ohlc_history.csv
+# output/history/tdcc/ output/history/warrant_daily/ output/history/market_abnormal_status/
+# output/latest/ output/debug/ docs/latest/
+run-name: Stock Data Only | family=${{ inputs.family }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      family:
+        description: "daily: independent official source collectors; tdcc: verified current official week"
+        type: choice
+        required: true
+        default: daily
+        options:
+          - daily
+          - tdcc
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stock-data-only-${{ inputs.family }}
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        component: ${{ fromJSON(inputs.family == 'tdcc' && '["tdcc"]' || '["price","revenue","warrant","abnormal","index","futures"]') }}
+    steps:
+      - name: Require production artifact write deploy key
+        env:
+          PRODUCTION_ARTIFACT_WRITE_DEPLOY_KEY: ${{ secrets.PRODUCTION_ARTIFACT_WRITE_DEPLOY_KEY }}
+        shell: bash
+        run: |
+          if [ -z "${PRODUCTION_ARTIFACT_WRITE_DEPLOY_KEY}" ]; then
+            echo "::error::PRODUCTION_ARTIFACT_WRITE_DEPLOY_KEY is required for data publishing."
+            exit 1
+          fi
+      - name: Checkout main event source
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+          ssh-key: ${{ secrets.PRODUCTION_ARTIFACT_WRITE_DEPLOY_KEY }}
+          persist-credentials: true
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Install source dependencies
+        run: python -m pip install --disable-pip-version-check pandas requests tabulate beautifulsoup4 lxml html5lib
+      - name: Collect validate and publish one independent source
+        env:
+          SOURCE_COMPONENT: ${{ matrix.component }}
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python -B scripts/run_stock_data_only_collection.py \
+            --component "$SOURCE_COMPONENT" \
+            --evidence-dir "$RUNNER_TEMP/stock-data-only/$SOURCE_COMPONENT" \
+            --publish
+      - name: Upload collection evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stock-data-only-${{ matrix.component }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/stock-data-only/${{ matrix.component }}/collection.json
+          if-no-files-found: warn
+          retention-days: 30
+
+  price-history:
+    needs: collect
+    if: always() && inputs.family == 'daily' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Require production artifact write deploy key
+        env:
+          PRODUCTION_ARTIFACT_WRITE_DEPLOY_KEY: ${{ secrets.PRODUCTION_ARTIFACT_WRITE_DEPLOY_KEY }}
+        shell: bash
+        run: |
+          if [ -z "${PRODUCTION_ARTIFACT_WRITE_DEPLOY_KEY}" ]; then
+            echo "::error::PRODUCTION_ARTIFACT_WRITE_DEPLOY_KEY is required for data publishing."
+            exit 1
+          fi
+      - name: Checkout accumulated main sources
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+          ssh-key: ${{ secrets.PRODUCTION_ARTIFACT_WRITE_DEPLOY_KEY }}
+          persist-credentials: true
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Install source dependencies
+        run: python -m pip install --disable-pip-version-check pandas requests tabulate
+      - name: Validate continuous per-stock history before publishing
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python -B scripts/run_stock_data_only_collection.py \
+            --component price_history \
+            --evidence-dir "$RUNNER_TEMP/stock-data-only/price_history" \
+            --publish
+      - name: Upload history evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stock-data-only-price_history-${{ github.run_id }}
+          path: ${{ runner.temp }}/stock-data-only/price_history/collection.json
+          if-no-files-found: warn
+          retention-days: 30
