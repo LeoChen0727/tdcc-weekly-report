@@ -1,0 +1,166 @@
+from __future__ import annotations
+
+import json
+import hashlib
+from pathlib import Path
+import subprocess
+
+import pytest
+
+from scripts import run_stock_data_only_collection as runner
+
+
+def calendar_payload(**updates):
+    value = {"stat": "ok", "date": "20260101", "title": "115 年市場開休市日期",
+             "fields": ["日期", "名稱", "說明"],
+             "data": [["2026-01-01", "元旦", "休市"], ["2026-01-02", "開始交易日", "交易"]]}
+    value.update(updates)
+    return json.dumps(value, ensure_ascii=False).encode()
+
+
+def test_calendar_adapter_preserves_existing_holiday_semantics():
+    from scripts.market_session_calendar import parse_twse_annual_calendar
+    closed, years = parse_twse_annual_calendar(runner.annual_calendar_projection(calendar_payload(), 2026))
+    assert closed == {"20260101": "元旦"}
+    assert years == {2026}
+
+
+@pytest.mark.parametrize("updates", [
+    {"stat": "error"}, {"date": "20270101"}, {"title": "116 年市場開休市日期"},
+    {"fields": ["date", "name", "description"]}, {"data": []},
+    {"data": [["2027-01-01", "元旦", "休市"]]},
+    {"data": [["2026-01-01", "元旦", "休市"], ["2026-01-01", "重複", ""]]},
+    {"data": [["2026-02-30", "錯誤日期", ""]]},
+])
+def test_calendar_adapter_fails_closed(updates):
+    with pytest.raises((ValueError, TypeError)):
+        runner.annual_calendar_projection(calendar_payload(**updates), 2026)
+
+
+@pytest.mark.parametrize("component", runner.COMPONENTS)
+@pytest.mark.parametrize("path", ["README.md", "output/latest/data_freshness_latest.csv",
+    "output/latest/daily_candidate_model_signals_latest.csv",
+    "output/latest/tdcc_weekly_candidate_highlight_latest.pdf", "scripts/stock_daily_monitor.py",
+    "output/history/tdcc/tdcc_weekly_report_20261211.md"])
+def test_no_collector_can_publish_models_reports_or_readiness(component, path):
+    assert not runner.allowed_path(component, path, "20261211")
+
+
+def test_price_snapshot_and_derived_history_are_separate_transactions():
+    assert runner.allowed_path("price", "data/daily_price/daily_price_20261211.csv", "20261211")
+    assert not runner.allowed_path("price", "data/daily_price/daily_price_20261210.csv", "20261211")
+    assert not runner.allowed_path("price", "data/stock_price_history/2330.csv", "20261211")
+    assert runner.allowed_path("price_history", "data/stock_price_history/2330.csv", "20261211")
+    assert not runner.allowed_path("price_history", "output/latest/official_daily_price_latest.csv", "20261211")
+
+
+def init_repository(root):
+    root.mkdir()
+    runner.git(root, "init", "-b", "main")
+    runner.git(root, "config", "user.name", "fixture")
+    runner.git(root, "config", "user.email", "fixture@example.invalid")
+    (root / "tracked.txt").write_text("initial")
+    runner.git(root, "add", ".")
+    runner.git(root, "commit", "-m", "initial")
+
+
+def test_first_status_record_preserves_tracked_modification_prefix(tmp_path):
+    root = tmp_path / "repo"
+    init_repository(root)
+    (root / "tracked.txt").write_text("changed")
+    assert runner.git(root, "status", "--porcelain=v1", "-z").startswith(" M tracked.txt")
+    assert runner.changed_paths(root) == ["tracked.txt"]
+
+
+def test_accumulation_rejects_rewriting_or_deleting_prior_rows(tmp_path):
+    root = tmp_path / "repo"
+    init_repository(root)
+    path = "data/market_index_history.csv"
+    (root / "data").mkdir()
+    (root / path).write_text("date,close\n20261210,100\n")
+    runner.git(root, "add", ".")
+    runner.git(root, "commit", "-m", "history")
+    (root / path).write_text("date,close\n20261210,100\n20261211,101\n")
+    runner.validate_accumulation(root, [path], "20261211")
+    (root / path).write_text("date,close\n20261210,999\n20261211,101\n")
+    with pytest.raises(ValueError, match="rewrite/drop"):
+        runner.validate_accumulation(root, [path], "20261211")
+    (root / path).write_text("date,close\n20261209,99\n20261210,100\n20261211,101\n")
+    with pytest.raises(ValueError, match="backfill dates"):
+        runner.validate_accumulation(root, [path], "20261211")
+
+
+def test_year_adapter_retains_emergency_source_and_fails_closed(tmp_path, monkeypatch):
+    from scripts import market_session_calendar as calendar
+    class FixedDatetime(runner.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls(2026, 12, 14, tzinfo=tz)
+    monkeypatch.setattr(runner, "datetime", FixedDatetime)
+    seen = []
+    def fetch(url, timeout):
+        seen.append(url)
+        if "response=json" in url:
+            return calendar_payload()
+        return b"official emergency payload"
+    monkeypatch.setattr(calendar, "fetch_url_bytes", fetch)
+    def refresh(root, **kwargs):
+        projected = kwargs["fetch_bytes"](calendar.TWSE_ANNUAL_CALENDAR_URL, 10)
+        assert json.loads(projected)[0]["Date"] == "1150101"
+        assert kwargs["fetch_bytes"](calendar.DGPA_EMERGENCY_FEED_URL, 10) == b"official emergency payload"
+        assert kwargs["write_files"] is False
+        return {"market_status": "closed_emergency", "should_run_daily_pipeline": False}
+    monkeypatch.setattr(calendar, "refresh_market_session_status", refresh)
+    evidence = {}
+    assert runner.market_target(tmp_path, evidence) == ""
+    assert calendar.DGPA_EMERGENCY_FEED_URL in seen
+    assert evidence["annual_calendar_raw_sha256"] == hashlib.sha256(calendar_payload()).hexdigest()
+    monkeypatch.setattr(calendar, "refresh_market_session_status", lambda *a, **k: {
+        "market_status": "unknown", "should_run_daily_pipeline": False,
+        "reason_code": "official_source_unavailable"})
+    with pytest.raises(ValueError, match="blocked"):
+        runner.market_target(tmp_path)
+
+
+@pytest.mark.parametrize("overlap", [False, True])
+def test_forward_publish_preserves_moving_main_and_rejects_actual_overlap(tmp_path, overlap):
+    root = tmp_path / "repo"
+    init_repository(root)
+    remote = tmp_path / "remote.git"
+    subprocess.run(["git", "init", "--bare", str(remote)], check=True, capture_output=True)
+    runner.git(root, "remote", "add", "origin", str(remote))
+    runner.git(root, "push", "origin", "HEAD:main")
+    other = tmp_path / "other"
+    subprocess.run(["git", "clone", "-b", "main", str(remote), str(other)], check=True, capture_output=True)
+    runner.git(other, "config", "user.name", "fixture")
+    runner.git(other, "config", "user.email", "fixture@example.invalid")
+    path = "new-data.csv"
+    (other / (path if overlap else "unrelated.txt")).write_text("remote")
+    runner.git(other, "add", ".")
+    runner.git(other, "commit", "-m", "concurrent")
+    runner.git(other, "push", "origin", "HEAD:main")
+    previous = runner.git(other, "rev-parse", "HEAD")
+    (root / path).write_text("verified")
+    evidence = tmp_path / "evidence"
+    evidence.mkdir()
+    report = {"component": "price", "target": "20261211", "paths": [path],
+              "sha256": {path: hashlib.sha256(b"verified").hexdigest()}}
+    if overlap:
+        with pytest.raises(ValueError, match="overlaps"):
+            runner.publish(root, report, evidence)
+        assert runner.git(other, "ls-remote", "origin", "refs/heads/main").startswith(previous)
+    else:
+        commit = runner.publish(root, report, evidence)
+        assert runner.git(root, "show", f"{commit}:unrelated.txt") == "remote"
+        assert runner.git(root, "show", f"{commit}:{path}") == "verified"
+        assert runner.git(root, "rev-parse", f"{commit}^") == previous
+
+
+def test_publication_rejects_extra_staged_files(tmp_path):
+    root = tmp_path / "repo"
+    init_repository(root)
+    (root / "tracked.txt").write_text("unexpected")
+    runner.git(root, "add", "tracked.txt")
+    (root / "source.csv").write_text("verified")
+    with pytest.raises(ValueError, match="actual staged"):
+        runner.publish(root, {"paths": ["source.csv"]}, tmp_path)

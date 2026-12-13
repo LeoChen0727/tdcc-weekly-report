@@ -122,6 +122,7 @@ ARTIFACT_PUSH_JOB_MARKERS = (
     "git commit",
     "git push",
     "ci_push_with_retry.sh",
+    "scripts/run_stock_data_only_collection.py",
 )
 REVENUE_READINESS_FORMAL_SYNC_WORKFLOW = (
     ".github/workflows/revenue_unreacted_range_readiness_formal_sync.yml"
@@ -189,6 +190,7 @@ VALID_OWNERS = {
 }
 
 WORKFLOW_ALLOWED_OWNERS = {
+    ".github/workflows/stock_data_only.yml": {"repo_infrastructure"},
     ".github/workflows/volume_v2_exit_management_correction.yml": set(),
     TDCC_PRICE_PIT_AUDIT_WORKFLOW: set(),
     TDCC_OPERATION_REPLAY_WORKFLOW: set(),

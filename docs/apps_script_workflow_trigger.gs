@@ -888,6 +888,12 @@ function diagnoseTdccHistoryGapRepairTrigger() {
 }
 
 function triggerDailyStockMonitor() {
+  if (arguments[0] && arguments[0].triggerUid) {
+    const scheduledDay = currentWeekday_();
+    if (scheduledDay === 0 || scheduledDay === 6) return;
+    dispatchWorkflow_("stock_data_only.yml", { family: "daily" });
+    return;
+  }
   const dayOfWeek = new Date().getDay();
   if (dayOfWeek === 0 || dayOfWeek === 6) {
     Logger.log("Skip daily full pipeline on weekend.");
@@ -905,6 +911,10 @@ function triggerDailyFullPipeline() {
 }
 
 function triggerDailyPriceGapRepair() {
+  if (arguments[0] && arguments[0].triggerUid) {
+    Logger.log("定時修復已停用；保留手動路徑。");
+    return;
+  }
   const dayOfWeek = new Date().getDay();
   if (dayOfWeek === 0 || dayOfWeek === 6) {
     Logger.log("Skip recent daily price gap repair on weekend.");
@@ -919,6 +929,10 @@ function triggerDailyPriceGapRepair() {
 }
 
 function triggerEveningDataOnlyRepair() {
+  if (arguments[0] && arguments[0].triggerUid) {
+    Logger.log("定時修復已停用；保留手動路徑。");
+    return;
+  }
   return withScriptLock_(function () {
     const dayOfWeek = currentWeekday_();
     const targetDate = taipeiYyyyMmDd_();
@@ -1483,6 +1497,10 @@ function triggerEveningDataOnlyRepair() {
   });
 }
 function triggerTdccWeeklyReport() {
+  if (arguments[0] && arguments[0].triggerUid) {
+    dispatchWorkflow_("stock_data_only.yml", { family: "tdcc" });
+    return;
+  }
   withScriptLock_(function () {
     const existing = readTdccChainState_();
     if (existing && !isTerminalTdccChainPhase_(existing.phase)) {
@@ -1527,6 +1545,10 @@ function triggerTdccWeeklyReport() {
 }
 
 function orchestrateTdccIndividualRefresh() {
+  if (arguments[0] && arguments[0].triggerUid) {
+    Logger.log("定時分析與接續已停用；保留手動路徑。");
+    return;
+  }
   return withScriptLock_(function () {
     const state = readTdccChainState_();
     if (!state) {
@@ -1762,6 +1784,10 @@ function orchestrateTdccIndividualRefresh() {
 }
 
 function resumeTdccIndividualRefreshRetry() {
+  if (arguments[0] && arguments[0].triggerUid) {
+    Logger.log("定時分析與接續已停用；保留手動路徑。");
+    return;
+  }
   return orchestrateTdccIndividualRefresh();
 }
 
@@ -1776,6 +1802,10 @@ function diagnoseTdccIndividualRefreshOrchestration() {
 }
 
 function triggerTdccHistoryGapRepair() {
+  if (arguments[0] && arguments[0].triggerUid) {
+    Logger.log("定時修復已停用；保留手動路徑。");
+    return;
+  }
   dispatchWorkflow_("repair_tdcc_monthly_history_gaps.yml", {
     universe: "chatgpt-top",
     max_stocks: "80",
@@ -1793,6 +1823,10 @@ function triggerEventCatalystUpdate() {
 }
 
 function triggerWeeklyThemeReview() {
+  if (arguments[0] && arguments[0].triggerUid) {
+    Logger.log("定時分析與接續已停用；保留手動路徑。");
+    return;
+  }
   dispatchWorkflow_("weekly_theme_review.yml");
   Utilities.sleep(5000);
   logLatestWorkflowRunsSafe_("weekly_theme_review.yml");
@@ -1871,6 +1905,10 @@ function researchBacktestInputs_(workflowFile) {
 }
 
 function triggerResearchBacktestPipeline() {
+  if (arguments[0] && arguments[0].triggerUid) {
+    Logger.log("定時分析與接續已停用；保留手動路徑。");
+    return;
+  }
   const workflowFile = "research_backtest_pipeline.yml";
   dispatchWorkflow_(workflowFile, researchBacktestInputs_(workflowFile));
   Utilities.sleep(5000);
@@ -1878,6 +1916,10 @@ function triggerResearchBacktestPipeline() {
 }
 
 function triggerIndividualStockDataRefresh() {
+  if (arguments[0] && arguments[0].triggerUid) {
+    Logger.log("定時分析與接續已停用；保留手動路徑。");
+    return;
+  }
   dispatchWorkflow_("individual_stock_data_refresh.yml");
   Utilities.sleep(5000);
   logLatestWorkflowRunsSafe_("individual_stock_data_refresh.yml");

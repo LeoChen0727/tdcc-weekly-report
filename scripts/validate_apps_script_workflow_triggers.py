@@ -44,6 +44,7 @@ TDCC_WORKFLOW = "tdcc_weekly.yml"
 INDIVIDUAL_REFRESH_WORKFLOW = "individual_stock_data_refresh.yml"
 
 EXPECTED_DISPATCHES = {
+    "stock_data_only.yml",
     "daily_full_pipeline.yml",
     "repair_recent_daily_price_gaps.yml",
     "repair_tdcc_monthly_history_gaps.yml",
@@ -569,6 +570,38 @@ def apps_script_function_body(function_name: str) -> str:
     return extract_gas_function_body(text, function_name)
 
 
+def scheduled_data_only_guard(function_name: str) -> str:
+    if function_name == "triggerDailyStockMonitor":
+        statements = ('    const scheduledDay = currentWeekday_();\n'
+                      '    if (scheduledDay === 0 || scheduledDay === 6) return;\n'
+                      '    dispatchWorkflow_("stock_data_only.yml", { family: "daily" });\n')
+    elif function_name == "triggerTdccWeeklyReport":
+        statements = '    dispatchWorkflow_("stock_data_only.yml", { family: "tdcc" });\n'
+    elif function_name in {"triggerDailyPriceGapRepair", "triggerEveningDataOnlyRepair",
+                           "triggerTdccHistoryGapRepair"}:
+        statements = '    Logger.log("定時修復已停用；保留手動路徑。");\n'
+    else:
+        statements = '    Logger.log("定時分析與接續已停用；保留手動路徑。");\n'
+    return '\n  if (arguments[0] && arguments[0].triggerUid) {\n' + statements + '    return;\n  }'
+
+
+SCHEDULED_DATA_ONLY_FUNCTIONS = (
+    "triggerDailyStockMonitor", "triggerTdccWeeklyReport", "triggerWeeklyThemeReview",
+    "triggerResearchBacktestPipeline", "triggerIndividualStockDataRefresh",
+    "orchestrateTdccIndividualRefresh", "resumeTdccIndividualRefreshRetry",
+    "triggerDailyPriceGapRepair", "triggerEveningDataOnlyRepair", "triggerTdccHistoryGapRepair",
+)
+
+
+def validate_scheduled_data_only_guards(errors: list[str]) -> None:
+    text = read_text(APPS_SCRIPT)
+    for name in SCHEDULED_DATA_ONLY_FUNCTIONS:
+        if not re.search(rf"(?m)^function {re.escape(name)}\(\) \{{", text):
+            errors.append(f"Scheduled handler must preserve its zero-argument declaration: {name}")
+        if not apps_script_function_body(name).startswith(scheduled_data_only_guard(name)):
+            errors.append(f"Scheduled handler must enter its data-only/disabled branch first: {name}")
+
+
 def require_text(body: str, expected: str, errors: list[str], message: str) -> None:
     if expected not in body:
         errors.append(message)
@@ -974,6 +1007,7 @@ def validate_tdcc_individual_refresh_orchestration(errors: list[str]) -> None:
 
 def main() -> int:
     errors: list[str] = []
+    validate_scheduled_data_only_guards(errors)
     dispatches = apps_script_dispatches()
     functions = apps_script_functions()
     try:
@@ -1268,6 +1302,11 @@ def main() -> int:
             except ValueError as exc:
                 errors.append(str(exc))
                 continue
+            # Preserve the frozen manual body; validate the scheduled prefix separately.
+            if function_name in SCHEDULED_DATA_ONLY_FUNCTIONS:
+                prefix = scheduled_data_only_guard(function_name)
+                if function_body.startswith(prefix):
+                    function_body = function_body[len(prefix):]
             actual_hash = hashlib.sha256(function_body.encode("utf-8")).hexdigest()
             if actual_hash != expected_hash:
                 errors.append(
