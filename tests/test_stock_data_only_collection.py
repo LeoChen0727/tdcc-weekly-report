@@ -90,6 +90,41 @@ def init_repository(root):
     runner.git(root, "commit", "-m", "initial")
 
 
+@pytest.mark.parametrize("failures", [0, 2, 3])
+def test_warrant_same_job_retry_is_bounded_and_requires_same_date_usable(failures, monkeypatch):
+    calls, sleeps = [], []
+    monkeypatch.setattr(runner.time, "sleep", sleeps.append)
+    def fetch(*args, env=None):
+        calls.append((args, env))
+        if len(calls) <= failures:
+            raise RuntimeError("no same-date usable quotes")
+    if failures == 3:
+        with pytest.raises(RuntimeError, match="no same-date usable quotes"):
+            runner.fetch_current_warrant(fetch, "20261211")
+    else:
+        runner.fetch_current_warrant(fetch, "20261211")
+    assert len(calls) == min(failures + 1, 3)
+    assert sleeps == ([10, 20] if failures else [])
+    for args, env in calls:
+        assert args == ("scripts/fetch_official_warrant_daily.py", "--date", "20261211", "--require-current-usable")
+        assert env["OFFICIAL_WARRANT_REQUEST_TIMEOUT"] == "20"
+        assert env["OFFICIAL_WARRANT_FETCH_MAX_SECONDS"] == "180"
+
+
+def test_failure_diagnostics_never_present_unchanged_old_status_as_current(tmp_path):
+    root = tmp_path / "repo"
+    init_repository(root)
+    path = root / "output/latest/warrant_source_status_latest.json"
+    path.parent.mkdir(parents=True)
+    path.write_text('{"data_date": "20261112"}', encoding="utf-8")
+    runner.git(root, "add", ".")
+    runner.git(root, "commit", "-m", "prior status")
+    assert runner.failure_diagnostics(root, "warrant") == {}
+    path.write_text('{"data_date": "20261211", "quote_rows": 0}', encoding="utf-8")
+    assert json.loads(runner.failure_diagnostics(root, "warrant")[path.relative_to(root).as_posix()])["quote_rows"] == 0
+    assert runner.failure_diagnostics(root, "price") == {}
+
+
 def test_first_status_record_preserves_tracked_modification_prefix(tmp_path):
     root = tmp_path / "repo"
     init_repository(root)
