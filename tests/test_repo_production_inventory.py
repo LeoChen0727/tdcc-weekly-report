@@ -54,6 +54,7 @@ def assert_transition_safe_artifact_writer_count(
     expected_count += int(inventory.TDCC_OPERATION_REPLAY_WORKFLOW in workflow_paths)
     expected_count += int(inventory.TDCC_RECEIPTED_REPLAY_WORKFLOW in workflow_paths)
     expected_count += int(inventory.TDCC_CORPORATE_ACTION_LEDGER_WORKFLOW in workflow_paths)
+    expected_count += int(".github/workflows/stock_data_only.yml" in workflow_paths)
     assert writer_count == expected_count
 
 

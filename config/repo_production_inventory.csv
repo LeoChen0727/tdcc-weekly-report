@@ -753,3 +753,5 @@ scripts/run_stock_data_only_collection.py,python,repo_infrastructure,active,data
 tests/test_stock_data_only_collection.py,test_python,repo_infrastructure,active,offline source isolation calendar scheduled-handler and publication regression coverage,,
 tests/test_stock_data_only_workflow.py,test_python,repo_infrastructure,active,offline source isolation calendar scheduled-handler and publication regression coverage,,
 .github/workflows/stock_data_only_pr_validation.yml,workflow,repo_infrastructure,active,offline data-only collection and scheduled-event regression validation,,
+scripts/resolve_stock_data_only_market_session.py,python,official_price_data,active,year-specific official calendar and exact-price CLI for data-only source collection,.github/workflows/stock_data_only.yml,
+scripts/validate_stock_data_only_tdcc.py,python,tdcc_weekly,active,current official week and nonempty raw-snapshot CLI validation without signal or report assembly,.github/workflows/stock_data_only.yml,

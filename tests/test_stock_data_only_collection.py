@@ -8,6 +8,7 @@ import subprocess
 import pytest
 
 from scripts import run_stock_data_only_collection as runner
+from scripts import resolve_stock_data_only_market_session as adapter
 
 
 def calendar_payload(**updates):
@@ -20,7 +21,7 @@ def calendar_payload(**updates):
 
 def test_calendar_adapter_preserves_existing_holiday_semantics():
     from scripts.market_session_calendar import parse_twse_annual_calendar
-    closed, years = parse_twse_annual_calendar(runner.annual_calendar_projection(calendar_payload(), 2026))
+    closed, years = parse_twse_annual_calendar(adapter.annual_calendar_projection(calendar_payload(), 2026))
     assert closed == {"20260101": "元旦"}
     assert years == {2026}
 
@@ -34,7 +35,7 @@ def test_calendar_adapter_preserves_existing_holiday_semantics():
 ])
 def test_calendar_adapter_fails_closed(updates):
     with pytest.raises((ValueError, TypeError)):
-        runner.annual_calendar_projection(calendar_payload(**updates), 2026)
+        adapter.annual_calendar_projection(calendar_payload(**updates), 2026)
 
 
 @pytest.mark.parametrize("component", runner.COMPONENTS)
@@ -92,11 +93,11 @@ def test_accumulation_rejects_rewriting_or_deleting_prior_rows(tmp_path):
 
 def test_year_adapter_retains_emergency_source_and_fails_closed(tmp_path, monkeypatch):
     from scripts import market_session_calendar as calendar
-    class FixedDatetime(runner.datetime):
+    class FixedDatetime(adapter.datetime):
         @classmethod
         def now(cls, tz=None):
             return cls(2026, 12, 14, tzinfo=tz)
-    monkeypatch.setattr(runner, "datetime", FixedDatetime)
+    monkeypatch.setattr(adapter, "datetime", FixedDatetime)
     seen = []
     def fetch(url, timeout):
         seen.append(url)
@@ -112,14 +113,37 @@ def test_year_adapter_retains_emergency_source_and_fails_closed(tmp_path, monkey
         return {"market_status": "closed_emergency", "should_run_daily_pipeline": False}
     monkeypatch.setattr(calendar, "refresh_market_session_status", refresh)
     evidence = {}
-    assert runner.market_target(tmp_path, evidence) == ""
+    result = adapter.resolve(tmp_path)
+    evidence.update(result)
+    assert result["market_session"]["market_status"] == "closed_emergency"
     assert calendar.DGPA_EMERGENCY_FEED_URL in seen
     assert evidence["annual_calendar_raw_sha256"] == hashlib.sha256(calendar_payload()).hexdigest()
     monkeypatch.setattr(calendar, "refresh_market_session_status", lambda *a, **k: {
         "market_status": "unknown", "should_run_daily_pipeline": False,
         "reason_code": "official_source_unavailable"})
+    monkeypatch.setattr(runner, "command", lambda *a, **k: json.dumps(adapter.resolve(tmp_path)))
     with pytest.raises(ValueError, match="blocked"):
         runner.market_target(tmp_path)
+
+
+def test_tdcc_data_only_snapshot_requires_current_official_week(tmp_path, monkeypatch):
+    from scripts import tdcc_weekly_data_readiness as readiness
+    from scripts import validate_stock_data_only_tdcc as tdcc
+    monkeypatch.setattr(readiness, "taipei_today", lambda: "20261214")
+    report = readiness.build_readiness_report(as_of_date="20261214", official_dates=["20261204", "20261211"])
+    latest = tmp_path / "output/latest"
+    history = tmp_path / "output/history/tdcc"
+    latest.mkdir(parents=True)
+    history.mkdir(parents=True)
+    (latest / "tdcc_weekly_data_readiness_latest.json").write_text(json.dumps(report))
+    payload = "date,code,level\n" + "".join(f"20261211,{i:04d},1\n" for i in range(1000))
+    for path in [history / "tdcc_latest_ratio_raw_20261211.csv", history / "tdcc_holder_ratio_20261211.csv",
+                 latest / "tdcc_holder_ratio_latest.csv"]:
+        path.write_text(payload)
+    assert tdcc.validate(tmp_path) == "20261211"
+    (latest / "tdcc_holder_ratio_latest.csv").write_text(payload.replace("20261211", "20261204"))
+    with pytest.raises(ValueError, match="date mismatch"):
+        tdcc.validate(tmp_path)
 
 
 @pytest.mark.parametrize("overlap", [False, True])

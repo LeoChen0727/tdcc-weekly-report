@@ -15,6 +15,8 @@
 純資料年度日曆適配器按 Asia/Taipei 當年查詢證交所正式歷年 JSON 表單，嚴格
 驗證查詢年、ROC title、schema、日期及重複列，再交由既有市場日曆 parser 與
 DGPA 當日臨時休市規則判斷。此適配器不更動正式 Daily Full／PDF 的來源實作。
+來源 owner 的 CLI 邊界分別為 `scripts/resolve_stock_data_only_market_session.py`
+與 `scripts/validate_stock_data_only_tdcc.py`；orchestrator 不跨 owner import 業務函式。
 
 任何來源失敗、日期不符、fallback、越界寫入或 moving-main 實際 staged overlap
 都停止該筆發布。原子 Git commit 包含來源交易的完整檔案；不修改

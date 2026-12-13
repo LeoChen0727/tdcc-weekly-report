@@ -16,21 +16,22 @@ from pathlib import Path
 import re
 import subprocess
 import sys
-from datetime import datetime
-from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 COMPONENTS = ("price", "price_history", "revenue", "tdcc", "warrant", "abnormal", "index", "futures")
 DAILY_COMPONENTS = tuple(x for x in COMPONENTS if x not in {"tdcc", "price_history"})
 PRODUCERS = {
-    "price": ("fetch_official_daily_price.py", "scripts/build_stock_price_history.py"),
-    "price_history": ("scripts/build_stock_price_history.py", "scripts/validate_daily_price_history_continuity.py"),
-    "revenue": ("scripts/build_monthly_revenue_history.py",),
-    "tdcc": ("scripts/tdcc_weekly_data_readiness.py", "tdcc_holder_ratio_top10.py"),
-    "warrant": ("scripts/fetch_official_warrant_daily.py",),
+    "price": ("fetch_official_daily_price.py",),
+    "price_history": ("scripts/build_stock_price_history.py", "scripts/validate_daily_price_history_continuity.py",
+                      "scripts/tracking_utils.py"),
+    "revenue": ("scripts/build_monthly_revenue_history.py", "scripts/validate_monthly_revenue_history.py",
+                "scripts/tracking_utils.py"),
+    "tdcc": ("scripts/tdcc_weekly_data_readiness.py", "tdcc_holder_ratio_top10.py",
+             "scripts/validate_stock_data_only_tdcc.py", "scripts/backfill_tdcc_history.py"),
+    "warrant": ("scripts/fetch_official_warrant_daily.py", "scripts/validate_warrant_source_status.py"),
     "abnormal": ("scripts/fetch_market_abnormal_status.py",),
-    "index": ("scripts/update_market_index_history.py",),
-    "futures": ("scripts/fetch_futures_options_indicators.py",),
+    "index": ("scripts/update_market_index_history.py", "scripts/tracking_utils.py"),
+    "futures": ("scripts/fetch_futures_options_indicators.py", "scripts/tracking_utils.py"),
 }
 
 
@@ -136,50 +137,12 @@ def validate_accumulation(root: Path, paths: list[str], target: str) -> None:
                 f"collection would backfill dates outside its current source target: {path}")
 
 
-def annual_calendar_projection(payload: bytes, year: int) -> bytes:
-    data = json.loads(payload.decode("utf-8-sig"))
-    require(data.get("stat") == "ok" and data.get("date") == f"{year}0101",
-            "TWSE year-specific calendar identity mismatch")
-    require(bool(re.search(rf"\b{year - 1911}\s*年", data.get("title", "")))
-            and data.get("fields") == ["日期", "名稱", "說明"], "TWSE calendar title/schema mismatch")
-    rows = data.get("data")
-    require(isinstance(rows, list) and bool(rows), "TWSE annual calendar has no rows")
-    dates = set()
-    normalized = []
-    for row in rows:
-        require(isinstance(row, list) and len(row) == 3, "TWSE calendar malformed row")
-        date = datetime.strptime(row[0], "%Y-%m-%d")
-        require(date.year == year and row[0] not in dates, "TWSE calendar wrong year/duplicate date")
-        require(isinstance(row[1], str) and bool(row[1].strip()) and isinstance(row[2], str),
-                "TWSE calendar malformed name/description")
-        dates.add(row[0])
-        normalized.append({"Date": f"{year - 1911:03d}{date:%m%d}",
-                           "Name": row[1], "Description": row[2]})
-    return json.dumps(normalized, ensure_ascii=False).encode("utf-8")
-
-
 def market_target(root: Path, evidence: dict | None = None) -> str:
-    # Keep the existing calendar/emergency/confirmation trust boundary. Do not
-    # derive a trading date from stale report metadata, weekdays or a local file.
-    sys.path.insert(0, str(root))
-    from scripts import market_session_calendar as calendar
-    year = datetime.now(ZoneInfo("Asia/Taipei")).year
-    endpoint = f"https://www.twse.com.tw/holidaySchedule/holidaySchedule?response=json&date={year}0101"
-
-    def fetch(url, timeout):
-        if url == calendar.TWSE_ANNUAL_CALENDAR_URL:
-            raw = calendar.fetch_url_bytes(endpoint, timeout)
-            if evidence is not None:
-                evidence.update(annual_calendar_url=endpoint,
-                                annual_calendar_raw_sha256=hashlib.sha256(raw).hexdigest())
-            return annual_calendar_projection(raw, year)
-        return calendar.fetch_url_bytes(url, timeout)
-
-    state = calendar.refresh_market_session_status(root, phase="preflight", write_files=False,
-                                                   fetch_bytes=fetch)
+    output = command(root, [sys.executable, "-B", "scripts/resolve_stock_data_only_market_session.py"])
+    result = json.loads(output)
     if evidence is not None:
-        evidence["market_session"] = state
-    print(json.dumps({"data_only_calendar_url": endpoint, "market_session": state}, ensure_ascii=False))
+        evidence.update(result)
+    state = result["market_session"]
     if state["market_status"] in {"closed_scheduled", "closed_emergency"}:
         return ""
     require(state.get("should_run_daily_pipeline") is True,
@@ -188,29 +151,7 @@ def market_target(root: Path, evidence: dict | None = None) -> str:
             or state.get("market_status") == "open_confirmed", "invalid market preflight")
     target = str(state.get("expected_main_price_date", ""))
     require(bool(re.fullmatch(r"20\d{6}", target)), "official target date is missing")
-    require(target.startswith(str(year)), "cross-year target requires its own official calendar")
-    return target
-
-
-def validate_tdcc(root: Path, readiness: dict) -> str:
-    from scripts.tdcc_weekly_data_readiness import build_readiness_report
-    expected = build_readiness_report(as_of_date=readiness["as_of_date"],
-                                     official_dates=readiness["official_dates"])
-    for key in ("status", "target_week_start", "target_week_end", "selected_official_date"):
-        require(readiness.get(key) == expected[key], f"TDCC official week mismatch: {key}")
-    require(expected["status"] == "pass", "TDCC expected official week is not available")
-    target = expected["selected_official_date"]
-    for path in (f"output/history/tdcc/tdcc_latest_ratio_raw_{target}.csv",
-                 f"output/history/tdcc/tdcc_holder_ratio_{target}.csv",
-                 "output/latest/tdcc_holder_ratio_latest.csv"):
-        rows = csv_rows(root, path)
-        require(len(rows) >= 1000, f"TDCC incomplete source: {path}")
-        require({r["date"] for r in rows} == {target}, f"TDCC source date mismatch: {path}")
-        keys = [(r.get("code"), r.get("level", "")) for r in rows]
-        require(len(keys) == len(set(keys)), f"TDCC duplicate source identity: {path}")
-    require((root / f"output/history/tdcc/tdcc_holder_ratio_{target}.csv").read_bytes()
-            == (root / "output/latest/tdcc_holder_ratio_latest.csv").read_bytes(),
-            "TDCC latest data snapshot differs from its dated source")
+    require(target.startswith(str(result["calendar_year"])), "cross-year target requires its own official calendar")
     return target
 
 
@@ -221,9 +162,8 @@ def collect(root: Path, component: str) -> dict:
     source_evidence = {}
     if component == "tdcc":
         run("scripts/tdcc_weekly_data_readiness.py")
-        readiness = read_json(root, "output/latest/tdcc_weekly_data_readiness_latest.json")
         run("tdcc_holder_ratio_top10.py", "--fetch-only", "--use-existing-readiness")
-        target = validate_tdcc(root, readiness)
+        target = json.loads(run("scripts/validate_stock_data_only_tdcc.py"))["target"]
     elif component == "revenue":
         run("scripts/build_monthly_revenue_history.py")
         run("scripts/validate_monthly_revenue_history.py")
@@ -244,9 +184,9 @@ def collect(root: Path, component: str) -> dict:
             proof = read_json(root, "output/latest/official_price_fetch_latest.json")
             require(proof.get("is_target_date") is True and proof.get("full_market_ok") is True
                     and proof.get("saved_price_date") == target, "price is not exact-date full-market data")
-            from scripts.market_session_calendar import read_official_price_confirmation
-            confirmed, _confirmation, reason = read_official_price_confirmation(root, target)
-            require(confirmed, f"official price payload confirmation failed: {reason}")
+            confirmation = json.loads(run("scripts/resolve_stock_data_only_market_session.py",
+                                          "--confirm-price-date", target))
+            require(confirmation.get("confirmed") is True, "official price payload confirmation failed")
             if component == "price_history":
                 run("scripts/build_stock_price_history.py", "--incremental-latest")
                 run("scripts/validate_daily_price_history_continuity.py", "--main-price-date", target,
@@ -302,8 +242,9 @@ def publish(root: Path, report: dict, evidence: Path) -> str:
                 f"validated source changed before publication: {path}")
     entries = git(root, "ls-files", "--stage", "-z", "--", *paths)
     required_code = {".github/workflows/stock_data_only.yml",
-                     "scripts/run_stock_data_only_collection.py", "scripts/market_session_calendar.py",
-                     "scripts/tracking_utils.py", *PRODUCERS[report["component"]]}
+                     "scripts/run_stock_data_only_collection.py", *PRODUCERS[report["component"]]}
+    if report["component"] not in {"revenue", "tdcc"}:
+        required_code.update({"scripts/resolve_stock_data_only_market_session.py", "scripts/market_session_calendar.py"})
     for attempt in range(3):
         git(root, "fetch", "origin", "main")
         remote = git(root, "rev-parse", "origin/main")
