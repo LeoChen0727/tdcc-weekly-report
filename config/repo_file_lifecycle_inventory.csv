@@ -874,8 +874,9 @@ tests/test_volume_v2_management_validation.py,test_python,daily_production,activ
 tests/test_volume_operation_exit_reminder_consumers.py,test_python,daily_production,active,,,,,,,Close-confirmed Volume V2 exit-management regression,,medium
 tests/test_volume_exit_management_correction.py,test_python,daily_production,active,,,,,,,Close-confirmed Volume V2 exit-management regression,,medium
 .github/workflows/volume_v2_exit_management_correction.yml,workflow,daily_production,active,,,,,,,Read-only CI preparation of the explicitly requested 20261030 metadata correction package; never pushes or publishes main,,high
-.github/workflows/stock_data_only.yml,workflow,repo_infrastructure,active,,,,,,,independent official source collection without models reports or self-dispatch,,high
+.github/workflows/stock_data_only.yml,workflow,repo_infrastructure,active,,,tests/test_stock_data_only_workflow.py,,,,independent official source collection without models reports or self-dispatch,,high
 scripts/run_stock_data_only_collection.py,python,repo_infrastructure,active,.github/workflows/stock_data_only.yml,,tests/test_stock_data_only_collection.py,,,,data-only collection validation exact source scope and atomic forward publication,,high
-tests/test_stock_data_only_collection.py,test_python,repo_infrastructure,active,,,,docs/specs/stock_data_only_workflow.md,,,offline source isolation calendar scheduled-handler and publication regression coverage,,low
-tests/test_stock_data_only_workflow.py,test_python,repo_infrastructure,active,,,,docs/specs/stock_data_only_workflow.md,,,offline source isolation calendar scheduled-handler and publication regression coverage,,low
+tests/test_stock_data_only_collection.py,test_python,repo_infrastructure,active,.github/workflows/stock_data_only_pr_validation.yml,,,docs/specs/stock_data_only_workflow.md,,,offline source isolation calendar scheduled-handler and publication regression coverage,,low
+tests/test_stock_data_only_workflow.py,test_python,repo_infrastructure,active,.github/workflows/stock_data_only_pr_validation.yml,,,docs/specs/stock_data_only_workflow.md,,,offline source isolation calendar scheduled-handler and publication regression coverage,,low
 docs/specs/stock_data_only_workflow.md,guidance_doc,repo_infrastructure,active,,,,,,,data-only collection and external scheduled-event contract,,medium
+.github/workflows/stock_data_only_pr_validation.yml,workflow,repo_infrastructure,active,,,tests/test_stock_data_only_workflow.py,,,,offline source and scheduled-event regression validation,,medium

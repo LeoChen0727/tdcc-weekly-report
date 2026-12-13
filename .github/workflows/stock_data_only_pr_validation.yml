@@ -1,0 +1,25 @@
+name: Stock Data Only PR Validation
+on:
+  pull_request:
+    paths:
+      - .github/workflows/stock_data_only.yml
+      - .github/workflows/stock_data_only_pr_validation.yml
+      - scripts/run_stock_data_only_collection.py
+      - scripts/validate_apps_script_workflow_triggers.py
+      - docs/apps_script_workflow_trigger.gs
+      - tests/test_stock_data_only_collection.py
+      - tests/test_stock_data_only_workflow.py
+permissions:
+  contents: read
+jobs:
+  stock-data-only-contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Install offline test dependencies
+        run: python -m pip install --disable-pip-version-check pytest pandas requests PyYAML
+      - name: Test source transactions and scheduled routing without collection
+        run: python -B -m pytest tests/test_stock_data_only_collection.py tests/test_stock_data_only_workflow.py -q

@@ -191,6 +191,7 @@ VALID_OWNERS = {
 
 WORKFLOW_ALLOWED_OWNERS = {
     ".github/workflows/stock_data_only.yml": {"repo_infrastructure"},
+    ".github/workflows/stock_data_only_pr_validation.yml": {"repo_infrastructure"},
     ".github/workflows/volume_v2_exit_management_correction.yml": set(),
     TDCC_PRICE_PIT_AUDIT_WORKFLOW: set(),
     TDCC_OPERATION_REPLAY_WORKFLOW: set(),

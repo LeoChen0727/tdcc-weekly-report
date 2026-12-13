@@ -135,6 +135,12 @@ TDCC_STEALTH_PIT_AUDIT_SOURCES = {
 }
 
 EXPLICIT_WORKFLOW_LIFECYCLE_REFERENCES = {
+    ".github/workflows/stock_data_only.yml": {
+        "tested_by": {"tests/test_stock_data_only_workflow.py"},
+    },
+    ".github/workflows/stock_data_only_pr_validation.yml": {
+        "tested_by": {"tests/test_stock_data_only_workflow.py"},
+    },
     ".github/workflows/revenue_unreacted_range_post_launch_monitoring.yml": {
         "tested_by": {
             "tests/test_revenue_unreacted_range_post_launch_workflows.py"

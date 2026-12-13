@@ -752,3 +752,4 @@ tests/test_volume_exit_management_correction.py,test_python,daily_production,act
 scripts/run_stock_data_only_collection.py,python,repo_infrastructure,active,data-only collection validation exact source scope and atomic forward publication,.github/workflows/stock_data_only.yml,
 tests/test_stock_data_only_collection.py,test_python,repo_infrastructure,active,offline source isolation calendar scheduled-handler and publication regression coverage,,
 tests/test_stock_data_only_workflow.py,test_python,repo_infrastructure,active,offline source isolation calendar scheduled-handler and publication regression coverage,,
+.github/workflows/stock_data_only_pr_validation.yml,workflow,repo_infrastructure,active,offline data-only collection and scheduled-event regression validation,,

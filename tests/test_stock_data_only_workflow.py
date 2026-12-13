@@ -27,6 +27,17 @@ def test_workflow_has_no_automatic_trigger_or_model_dispatch():
         assert checkout["with"]["persist-credentials"] is True
 
 
+def test_pr_workflow_only_runs_offline_tests_with_read_permissions():
+    text = (ROOT / ".github/workflows/stock_data_only_pr_validation.yml").read_text(encoding="utf-8")
+    workflow = yaml.safe_load(text)
+    assert set(workflow.get("on", workflow.get(True))) == {"pull_request"}
+    assert workflow["permissions"] == {"contents": "read"}
+    assert "--component" not in text and "--publish" not in text
+    assert "secrets." not in text and "gh workflow" not in text
+    assert "tests/test_stock_data_only_collection.py" in text
+    assert "tests/test_stock_data_only_workflow.py" in text
+
+
 def scheduled_calls(name, weekday=1, scheduled=True):
     source = (ROOT / "docs/apps_script_workflow_trigger.gs").read_text(encoding="utf-8")
     script = """
