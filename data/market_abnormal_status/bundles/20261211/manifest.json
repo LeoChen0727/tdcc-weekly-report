@@ -1,0 +1,10 @@
+{
+  "collection_mode": "historical_unavailable",
+  "fetch_date": "20261214",
+  "fetched_at": "2026-12-14 05:38:36 Asia/Taipei",
+  "reason": "exact_target_raw_bundle_unavailable",
+  "schema_version": "market_abnormal_status_raw_bundle/v1",
+  "source_count": 0,
+  "sources": {},
+  "target_date": "20261211"
+}
