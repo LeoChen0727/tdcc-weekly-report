@@ -1,31 +1,31 @@
 {
-  "generated_at": "2026-11-12 19:38:28 Asia/Taipei",
+  "generated_at": "2026-12-14 06:03:16 Asia/Taipei",
   "files": {
     "company_event_calendar": {
       "path": "data/company_calendar/company_event_calendar.csv",
-      "rows": 6778
+      "rows": 7126
     },
     "macro_event_calendar": {
       "path": "data/macro_events/macro_event_calendar.csv",
-      "rows": 79
+      "rows": 80
     },
     "upcoming_catalyst_calendar": {
       "path": "output/latest/upcoming_catalyst_calendar_latest.csv",
-      "rows": 429
+      "rows": 350
     },
     "upcoming_macro_event_calendar": {
       "path": "output/latest/upcoming_macro_event_calendar_latest.csv",
-      "rows": 18
+      "rows": 13
     }
   },
   "sources": {
     "twse_ex_right_ex_dividend": {
       "url": "https://www.twse.com.tw/rwd/zh/exRight/TWT48U?response=json",
       "status": "ok",
-      "rows": 52,
+      "rows": 59,
       "error": "",
       "http_status": 200,
-      "live_rows": 52,
+      "live_rows": 59,
       "consecutive_live_failures": 0,
       "calendar_effect_allowed": true
     },
@@ -53,25 +53,25 @@
     "bea_release_schedule": {
       "url": "https://www.bea.gov/news/schedule",
       "status": "ok",
-      "rows": 7,
+      "rows": 2,
       "error": "",
       "http_status": 200
     },
     "bls_cpi_release_schedule": {
       "url": "https://www.bls.gov/schedule/news_release/cpi.htm",
       "status": "ok",
-      "rows": 15,
+      "rows": 13,
       "error": "",
       "http_status": 200,
-      "note": "Parsed 15 release rows from the official BLS schedule table."
+      "note": "Parsed 13 release rows from the official BLS schedule table."
     },
     "bls_employment_release_schedule": {
       "url": "https://www.bls.gov/schedule/news_release/empsit.htm",
       "status": "ok",
-      "rows": 15,
+      "rows": 12,
       "error": "",
       "http_status": 200,
-      "note": "Parsed 15 release rows from the official BLS schedule table."
+      "note": "Parsed 12 release rows from the official BLS schedule table."
     },
     "mops_shareholder_meeting_calendar": {
       "url": "https://mops.twse.com.tw/mops/web/t108sb31new",
