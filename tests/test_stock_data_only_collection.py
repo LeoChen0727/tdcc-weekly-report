@@ -55,6 +55,31 @@ def test_price_snapshot_and_derived_history_are_separate_transactions():
     assert not runner.allowed_path("price_history", "output/latest/official_daily_price_latest.csv", "20261211")
 
 
+@pytest.mark.parametrize("proof", [
+    {"target_date": "20261211", "access_mode": "historical_unavailable", "latest_rows": 0},
+    {"target_date": "20261210", "access_mode": "live_current_endpoints", "latest_rows": 42},
+    {"target_date": "20261211", "latest_rows": 42},
+])
+def test_abnormal_unavailable_or_wrong_date_never_reaches_publication(tmp_path, monkeypatch, proof):
+    monkeypatch.setattr(runner, "market_target", lambda *args: "20261211")
+    monkeypatch.setattr(runner, "command", lambda *args, **kwargs: json.dumps(proof))
+    monkeypatch.setattr(runner, "changed_paths", lambda *args: pytest.fail("unavailable transaction reached staging"))
+    with pytest.raises(ValueError, match="requires exact-target raw sources"):
+        runner.collect(tmp_path, "abnormal")
+
+
+@pytest.mark.parametrize("access_mode", ["live_current_endpoints", "exact_target_bundle_replay"])
+@pytest.mark.parametrize("latest_rows", [0, 42])
+def test_abnormal_complete_source_allows_true_empty_or_nonempty_result(tmp_path, monkeypatch, access_mode, latest_rows):
+    proof = {"target_date": "20261211", "access_mode": access_mode, "latest_rows": latest_rows}
+    monkeypatch.setattr(runner, "market_target", lambda *args: "20261211")
+    monkeypatch.setattr(runner, "command", lambda *args, **kwargs: json.dumps(proof))
+    monkeypatch.setattr(runner, "changed_paths", lambda *args: [])
+    result = runner.collect(tmp_path, "abnormal")
+    assert result["status"] == "validated"
+    assert result["official_source_evidence"]["abnormal_collection"] == proof
+
+
 def init_repository(root):
     root.mkdir()
     runner.git(root, "init", "-b", "main")
@@ -63,6 +88,41 @@ def init_repository(root):
     (root / "tracked.txt").write_text("initial")
     runner.git(root, "add", ".")
     runner.git(root, "commit", "-m", "initial")
+
+
+@pytest.mark.parametrize("failures", [0, 2, 3])
+def test_warrant_same_job_retry_is_bounded_and_requires_same_date_usable(failures, monkeypatch):
+    calls, sleeps = [], []
+    monkeypatch.setattr(runner.time, "sleep", sleeps.append)
+    def fetch(*args, env=None):
+        calls.append((args, env))
+        if len(calls) <= failures:
+            raise RuntimeError("no same-date usable quotes")
+    if failures == 3:
+        with pytest.raises(RuntimeError, match="no same-date usable quotes"):
+            runner.fetch_current_warrant(fetch, "20261211")
+    else:
+        runner.fetch_current_warrant(fetch, "20261211")
+    assert len(calls) == min(failures + 1, 3)
+    assert sleeps == ([10, 20] if failures else [])
+    for args, env in calls:
+        assert args == ("scripts/fetch_official_warrant_daily.py", "--date", "20261211", "--require-current-usable")
+        assert env["OFFICIAL_WARRANT_REQUEST_TIMEOUT"] == "20"
+        assert env["OFFICIAL_WARRANT_FETCH_MAX_SECONDS"] == "180"
+
+
+def test_failure_diagnostics_never_present_unchanged_old_status_as_current(tmp_path):
+    root = tmp_path / "repo"
+    init_repository(root)
+    path = root / "output/latest/warrant_source_status_latest.json"
+    path.parent.mkdir(parents=True)
+    path.write_text('{"data_date": "20261112"}', encoding="utf-8")
+    runner.git(root, "add", ".")
+    runner.git(root, "commit", "-m", "prior status")
+    assert runner.failure_diagnostics(root, "warrant") == {}
+    path.write_text('{"data_date": "20261211", "quote_rows": 0}', encoding="utf-8")
+    assert json.loads(runner.failure_diagnostics(root, "warrant")[path.relative_to(root).as_posix()])["quote_rows"] == 0
+    assert runner.failure_diagnostics(root, "price") == {}
 
 
 def test_first_status_record_preserves_tracked_modification_prefix(tmp_path):

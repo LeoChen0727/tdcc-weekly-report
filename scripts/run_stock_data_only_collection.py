@@ -16,6 +16,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import time
 
 ROOT = Path(__file__).resolve().parents[1]
 COMPONENTS = ("price", "price_history", "revenue", "tdcc", "warrant", "abnormal", "index", "futures")
@@ -155,6 +156,32 @@ def market_target(root: Path, evidence: dict | None = None) -> str:
     return target
 
 
+def fetch_current_warrant(run, target: str) -> None:
+    env = {**os.environ, "OFFICIAL_WARRANT_REQUEST_TIMEOUT": "20",
+           "OFFICIAL_WARRANT_FETCH_MAX_SECONDS": "180"}
+    for attempt in range(1, 4):
+        print(f"warrant_fetch_attempt={attempt}/3", flush=True)
+        try:
+            run("scripts/fetch_official_warrant_daily.py", "--date", target,
+                "--require-current-usable", env=env)
+            return
+        except RuntimeError:
+            if attempt == 3:
+                raise
+            time.sleep(10 * attempt)
+
+
+def failure_diagnostics(root: Path, component: str) -> dict:
+    paths = {"warrant": ["output/latest/warrant_daily_fetch_latest.md",
+                         "output/latest/warrant_source_status_latest.json",
+                         "output/debug/warrant_fetch_debug_latest.md"]}
+    diagnostics = {}
+    for path in paths.get(component, []):
+        if (root / path).is_file() and git(root, "status", "--porcelain=v1", "--", path):
+            diagnostics[path] = (root / path).read_text(encoding="utf-8-sig")[:60000]
+    return diagnostics
+
+
 def collect(root: Path, component: str) -> dict:
     sys.path.insert(0, str(root))
     run = lambda *args, env=None: command(root, [sys.executable, "-B", *args], env=env)
@@ -192,7 +219,7 @@ def collect(root: Path, component: str) -> dict:
                 run("scripts/validate_daily_price_history_continuity.py", "--main-price-date", target,
                     "--no-write-report")
         elif component == "warrant":
-            run("scripts/fetch_official_warrant_daily.py", "--date", target, "--require-current-usable")
+            fetch_current_warrant(run, target)
             from scripts.validate_warrant_source_status import validate_status
             errors = validate_status(read_json(root, "output/latest/warrant_source_status_latest.json"),
                                      allow_noncritical_grace=False, require_formal_current=True,
@@ -205,7 +232,11 @@ def collect(root: Path, component: str) -> dict:
             target_path.parent.mkdir(parents=True, exist_ok=True)
             target_path.write_bytes(source.read_bytes())
         elif component == "abnormal":
-            run("scripts/fetch_market_abnormal_status.py", "--target-date", target)
+            proof = json.loads(run("scripts/fetch_market_abnormal_status.py", "--target-date", target))
+            source_evidence["abnormal_collection"] = proof
+            require(proof.get("target_date") == target
+                    and proof.get("access_mode") in {"live_current_endpoints", "exact_target_bundle_replay"},
+                    "market abnormal requires exact-target raw sources; historical_unavailable is not a collection")
         elif component == "index":
             run("scripts/update_market_index_history.py", "--target-date", target, "--months", "1")
             proof = read_json(root, "output/latest/market_index_source_status_latest.json")
@@ -214,7 +245,7 @@ def collect(root: Path, component: str) -> dict:
                     "market index is not exact-date official data")
         elif component == "futures":
             run("scripts/fetch_futures_options_indicators.py", "--start-date", target,
-                "--end-date", target, "--require-exact-source-dates")
+                "--end-date", target, "--require-exact-source-dates", "--vix-target-date", target)
             proof = read_json(root, "output/latest/futures_options_source_status_latest.json")
             require(proof.get("overall_status") == "ready"
                     and all(v.get("status") == "ok" for v in proof.get("sources", {}).values()),
@@ -294,6 +325,10 @@ def main() -> int:
         return 0
     except Exception as exc:
         report.update(status="failed", error=str(exc))
+        try:
+            report["failure_diagnostics"] = failure_diagnostics(ROOT, args.component)
+        except Exception as diagnostic_error:
+            report["diagnostic_error"] = str(diagnostic_error)
         print(f"ERROR: {exc}", file=sys.stderr, flush=True)
         return 1
     finally:
