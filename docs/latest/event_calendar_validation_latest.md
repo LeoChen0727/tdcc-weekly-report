@@ -1,6 +1,6 @@
 # Event Calendar Validation
 
-- generated_at: `2026-12-14 06:03:17 Asia/Taipei`
+- generated_at: `2026-12-14 08:10:16 Asia/Taipei`
 - status: `pass`
 - schema_only: `False`
 

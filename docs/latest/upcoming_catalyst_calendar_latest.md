@@ -1,6 +1,6 @@
 # Upcoming Catalyst Calendar
 
-- generated_at: `2026-12-14 06:03:16 Asia/Taipei`
+- generated_at: `2026-12-14 08:10:15 Asia/Taipei`
 - rows: `350`
 - note: Calendar proximity is a reminder, not a confirmed bullish catalyst.
 
