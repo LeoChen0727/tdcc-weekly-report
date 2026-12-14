@@ -1,14 +1,14 @@
 # Event Calendar Validation
 
-- generated_at: `2026-12-14 06:03:17 Asia/Taipei`
+- generated_at: `2026-12-14 18:13:32 Asia/Taipei`
 - status: `pass`
 - schema_only: `False`
 
 | file | exists | rows | size_bytes |
 |---|---:|---:|---:|
-| company_event_calendar | True | 7126 | 3258604 |
+| company_event_calendar | True | 7127 | 3257586 |
 | macro_event_calendar | True | 80 | 29193 |
-| upcoming_company_calendar | True | 350 | 159127 |
+| upcoming_company_calendar | True | 351 | 158109 |
 | upcoming_macro_calendar | True | 13 | 4757 |
 | theme_event_calendar | True | 1 | 659 |
 | theme_event_watch_csv | True | 1 | 721 |

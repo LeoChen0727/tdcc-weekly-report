@@ -1,7 +1,7 @@
 # Upcoming Catalyst Calendar
 
-- generated_at: `2026-12-14 06:03:16 Asia/Taipei`
-- rows: `350`
+- generated_at: `2026-12-14 18:13:32 Asia/Taipei`
+- rows: `351`
 - note: Calendar proximity is a reminder, not a confirmed bullish catalyst.
 
 ## Company / Stock Calendar
@@ -18,33 +18,33 @@
 | 20261214 | 20261214 | 00401 | 主動摩根台灣鑫收 | ex_dividend | confirmed | 0 | within_3d | dividend_calendar | cash_dividend=0.13300000; ex_right_dividend_flag=息 |
 | 20261215 | 20261215 | 00936 | 台新永續高息中小 | ex_dividend | confirmed | 1 | within_3d | dividend_calendar | cash_dividend=0.12000000; ex_right_dividend_flag=息 |
 | 20261215 | 20261215 | 00962 | 台新AI優息動能 | ex_dividend | confirmed | 1 | within_3d | dividend_calendar | cash_dividend=0.02000000; ex_right_dividend_flag=息 |
-| 20261216 | 20261216 | 00404 | 主動聯博動能50 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=<p style= text-align:center;>待公告實際收益分配金額</p>; ex_right_dividend_fl... |
-| 20261216 | 20261216 | 00730 | 富邦臺灣優質高息 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=<p style= text-align:center;>待公告實際收益分配金額</p>; ex_right_dividend_fl... |
+| 20261216 | 20261216 | 00404 | 主動聯博動能50 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=0.30000000; ex_right_dividend_flag=息 |
+| 20261216 | 20261216 | 00730 | 富邦臺灣優質高息 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=0.12000000; ex_right_dividend_flag=息 |
 | 20261216 | 20261216 | 00881 | 國泰台灣科技龍頭 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=1.35000000; ex_right_dividend_flag=息 |
-| 20261216 | 20261216 | 00896 | 中信綠能及電動車 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=<p style= text-align:center;>待公告實際收益分配金額</p>; ex_right_dividend_fl... |
-| 20261216 | 20261216 | 00900 | 富邦特選高股息30 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=<p style= text-align:center;>待公告實際收益分配金額</p>; ex_right_dividend_fl... |
-| 20261216 | 20261216 | 00915 | 凱基優選高股息30 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=<p style= text-align:center;>待公告實際收益分配金額</p>; ex_right_dividend_fl... |
-| 20261216 | 20261216 | 00919 | 群益台灣精選高息 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=<p style= text-align:center;>待公告實際收益分配金額</p>; ex_right_dividend_fl... |
+| 20261216 | 20261216 | 00896 | 中信綠能及電動車 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=0.30000000; ex_right_dividend_flag=息 |
+| 20261216 | 20261216 | 00900 | 富邦特選高股息30 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=0.12500000; ex_right_dividend_flag=息 |
+| 20261216 | 20261216 | 00915 | 凱基優選高股息30 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=0.60000000; ex_right_dividend_flag=息 |
+| 20261216 | 20261216 | 00919 | 群益台灣精選高息 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=1.25000000; ex_right_dividend_flag=息 |
 | 20261216 | 20261216 | 00921 | 兆豐龍頭等權重 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=0.80000000; ex_right_dividend_flag=息 |
-| 20261216 | 20261216 | 00926 | 凱基全球菁英55 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=<p style= text-align:center;>待公告實際收益分配金額</p>; ex_right_dividend_fl... |
-| 20261216 | 20261216 | 00934 | 中信成長高股息 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=<p style= text-align:center;>待公告實際收益分配金額</p>; ex_right_dividend_fl... |
+| 20261216 | 20261216 | 00926 | 凱基全球菁英55 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=1.90000000; ex_right_dividend_flag=息 |
+| 20261216 | 20261216 | 00934 | 中信成長高股息 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=0.40000000; ex_right_dividend_flag=息 |
 | 20261216 | 20261216 | 00943 | 兆豐電子高息等權 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=0.22000000; ex_right_dividend_flag=息 |
-| 20261216 | 20261216 | 00944 | 野村趨勢動能高息 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=<p style= text-align:center;>待公告實際收益分配金額</p>; ex_right_dividend_fl... |
-| 20261216 | 20261216 | 00945 | 凱基美國非投等債 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=<p style= text-align:center;>待公告實際收益分配金額</p>; ex_right_dividend_fl... |
-| 20261216 | 20261216 | 00952 | 凱基台灣AI50 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=<p style= text-align:center;>待公告實際收益分配金額</p>; ex_right_dividend_fl... |
-| 20261216 | 20261216 | 00961 | FT臺灣永續高息 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=<p style= text-align:center;>待公告實際收益分配金額</p>; ex_right_dividend_fl... |
-| 20261216 | 20261216 | 00963 | 中信全球高股息 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=<p style= text-align:center;>待公告實際收益分配金額</p>; ex_right_dividend_fl... |
-| 20261216 | 20261216 | 00964 | 中信亞太高股息 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=<p style= text-align:center;>待公告實際收益分配金額</p>; ex_right_dividend_fl... |
-| 20261216 | 20261216 | 00971 | 野村美國研發龍頭 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=<p style= text-align:center;>待公告實際收益分配金額</p>; ex_right_dividend_fl... |
-| 20261216 | 20261216 | 00972 | 野村日本動能高息 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=<p style= text-align:center;>待公告實際收益分配金額</p>; ex_right_dividend_fl... |
-| 20261216 | 20261216 | 009802 | 富邦旗艦50 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=<p style= text-align:center;>待公告實際收益分配金額</p>; ex_right_dividend_fl... |
-| 20261216 | 20261216 | 009803 | 玉山市值動能50 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=<p style= text-align:center;>待公告實際收益分配金額</p>; ex_right_dividend_fl... |
-| 20261216 | 20261216 | 009809 | 富邦淨零ESG50 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=<p style= text-align:center;>待公告實際收益分配金額</p>; ex_right_dividend_fl... |
-| 20261216 | 20261216 | 00981 | 平衡凱基雙核收息 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=<p style= text-align:center;>待公告實際收益分配金額</p>; ex_right_dividend_fl... |
-| 20261216 | 20261216 | 00982 | 主動富邦動態入息 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=<p style= text-align:center;>待公告實際收益分配金額</p>; ex_right_dividend_fl... |
-| 20261216 | 20261216 | 00983 | 主動富邦複合收益 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=<p style= text-align:center;>待公告實際收益分配金額</p>; ex_right_dividend_fl... |
-| 20261216 | 20261216 | 00991 | 貝萊德A級公司債 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=<p style= text-align:center;>待公告實際收益分配金額</p>; ex_right_dividend_fl... |
-| 20261216 | 20261216 | 00999 | 主動野村臺灣高息 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=<p style= text-align:center;>待公告實際收益分配金額</p>; ex_right_dividend_fl... |
+| 20261216 | 20261216 | 00944 | 野村趨勢動能高息 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=0.10900000; ex_right_dividend_flag=息 |
+| 20261216 | 20261216 | 00945 | 凱基美國非投等債 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=0.09700000; ex_right_dividend_flag=息 |
+| 20261216 | 20261216 | 00952 | 凱基台灣AI50 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=0.12000000; ex_right_dividend_flag=息 |
+| 20261216 | 20261216 | 00961 | FT臺灣永續高息 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=0.06000000; ex_right_dividend_flag=息 |
+| 20261216 | 20261216 | 00963 | 中信全球高股息 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=0.10000000; ex_right_dividend_flag=息 |
+| 20261216 | 20261216 | 00964 | 中信亞太高股息 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=0.08000000; ex_right_dividend_flag=息 |
+| 20261216 | 20261216 | 00971 | 野村美國研發龍頭 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=1.00000000; ex_right_dividend_flag=息 |
+| 20261216 | 20261216 | 00972 | 野村日本動能高息 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=0.22000000; ex_right_dividend_flag=息 |
+| 20261216 | 20261216 | 009802 | 富邦旗艦50 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=0.18900000; ex_right_dividend_flag=息 |
+| 20261216 | 20261216 | 009803 | 玉山市值動能50 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=0.19000000; ex_right_dividend_flag=息 |
+| 20261216 | 20261216 | 009809 | 富邦淨零ESG50 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=0.21500000; ex_right_dividend_flag=息 |
+| 20261216 | 20261216 | 00981 | 平衡凱基雙核收息 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=0.08200000; ex_right_dividend_flag=息 |
+| 20261216 | 20261216 | 00982 | 主動富邦動態入息 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=0.05200000; ex_right_dividend_flag=息 |
+| 20261216 | 20261216 | 00983 | 主動富邦複合收益 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=0.06100000; ex_right_dividend_flag=息 |
+| 20261216 | 20261216 | 00991 | 貝萊德A級公司債 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=0.07400000; ex_right_dividend_flag=息 |
+| 20261216 | 20261216 | 00999 | 主動野村臺灣高息 | ex_dividend | confirmed | 2 | within_3d | dividend_calendar | cash_dividend=0.13200000; ex_right_dividend_flag=息 |
 | 20261217 | 20261217 | 00710 | 復華彭博非投等債 | ex_dividend | confirmed | 3 | within_3d | dividend_calendar | cash_dividend=<p style= text-align:center;>待公告實際收益分配金額</p>; ex_right_dividend_fl... |
 | 20261217 | 20261217 | 00711 | 復華彭博新興債 | ex_dividend | confirmed | 3 | within_3d | dividend_calendar | cash_dividend=<p style= text-align:center;>待公告實際收益分配金額</p>; ex_right_dividend_fl... |
 | 20261217 | 20261217 | 00712 | 復華富時不動產 | ex_dividend | confirmed | 3 | within_3d | dividend_calendar | cash_dividend=<p style= text-align:center;>待公告實際收益分配金額</p>; ex_right_dividend_fl... |
@@ -65,6 +65,7 @@
 | 20261223 | 20261223 | 2753 | 八方雲集 | ex_dividend | confirmed | 9 | within_14d | dividend_calendar | cash_dividend=4.95238000; ex_right_dividend_flag=息 |
 | 20261223 | 20261223 | 5434 | 崇越 | ex_right | confirmed | 9 | within_14d | dividend_calendar | cash_dividend=0.00000000; ex_right_dividend_flag=權 |
 | 20261230 | 20261230 | 1707 | 葡萄王 | ex_dividend | confirmed | 16 | within_30d | dividend_calendar | cash_dividend=1.90000000; ex_right_dividend_flag=息 |
+| 20261230 | 20261230 | 2247 | 汎德永業 | ex_dividend | confirmed | 16 | within_30d | dividend_calendar | cash_dividend=5.00000000; ex_right_dividend_flag=息 |
 | 20261230 | 20261230 | 6831 | 邁科 | ex_right | confirmed | 16 | within_30d | dividend_calendar | cash_dividend=0.00000000; ex_right_dividend_flag=權 |
 | 20261230 | 20261230 | 7631 | 聚賢研發-創 | ex_dividend | confirmed | 16 | within_30d | dividend_calendar | cash_dividend=1.98655200; ex_right_dividend_flag=息 |
 | 20270101 | 20270110 | 1210 | 大成 | monthly_revenue_expected_window | expected_window | 18 | within_30d | monthly_revenue_calendar | Most listed companies publish monthly revenue by the 10th of the following month... |
@@ -87,4 +88,3 @@
 | 20270101 | 20270110 | 1815 | 富喬 | monthly_revenue_expected_window | expected_window | 18 | within_30d | monthly_revenue_calendar | Most listed companies publish monthly revenue by the 10th of the following month... |
 | 20270101 | 20270110 | 2027 | 大成鋼 | monthly_revenue_expected_window | expected_window | 18 | within_30d | monthly_revenue_calendar | Most listed companies publish monthly revenue by the 10th of the following month... |
 | 20270101 | 20270110 | 2030 | 彰源 | monthly_revenue_expected_window | expected_window | 18 | within_30d | monthly_revenue_calendar | Most listed companies publish monthly revenue by the 10th of the following month... |
-| 20270101 | 20270110 | 2034 | 允強 | monthly_revenue_expected_window | expected_window | 18 | within_30d | monthly_revenue_calendar | Most listed companies publish monthly revenue by the 10th of the following month... |
