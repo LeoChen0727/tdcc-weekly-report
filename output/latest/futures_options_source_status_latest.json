@@ -1,32 +1,32 @@
 {
-  "generated_at": "2026-12-15 19:37:58 Asia/Taipei",
+  "generated_at": "2026-12-16 19:41:35 Asia/Taipei",
   "mode": "reconstructed_source_tail_gap",
   "requested_window": {
-    "start_date": "20261215",
-    "end_date": "20261215"
+    "start_date": "20261216",
+    "end_date": "20261216"
   },
   "sources": {
     "institutional_fo": {
       "status": "ok",
       "rows": 3,
-      "latest_date": "20261215",
+      "latest_date": "20261216",
       "message": "",
       "requested_dates": [
-        "20261215"
+        "20261216"
       ],
       "observed_dates": [
-        "20261215"
+        "20261216"
       ],
       "provenance": {
         "endpoint": "https://www.taifex.com.tw/cht/3/futAndOptDateDown",
         "params": {
-          "queryStartDate": "2026/12/15",
-          "queryEndDate": "2026/12/15"
+          "queryStartDate": "2026/12/16",
+          "queryEndDate": "2026/12/16"
         },
-        "fetched_at": "2026-12-15 19:37:58 Asia/Taipei",
+        "fetched_at": "2026-12-16 19:41:35 Asia/Taipei",
         "encoding": "cp950",
-        "raw_sha256": "535823620b85937aa2ae428c255ee59af1f9370a309dc1e2522c22e40f3a6665",
-        "normalized_sha256": "243174247cda33083fb986afdaaa8e83f6e6b1226c1381c93c122d50c89333be",
+        "raw_sha256": "8d07bc5bef6eb8ab86cce1d2c2d2d23bdf2654e797d8d4ba323d4c5dd9756c5b",
+        "normalized_sha256": "5eabdae43e4ac6d654be80284f695b263958e72ce710cc9caea0f1688f48a30f",
         "rows": 3,
         "attempt_count": 1,
         "attempts": [
@@ -35,21 +35,21 @@
             "source": "institutional_fo",
             "endpoint": "https://www.taifex.com.tw/cht/3/futAndOptDateDown",
             "params": {
-              "queryStartDate": "2026/12/15",
-              "queryEndDate": "2026/12/15"
+              "queryStartDate": "2026/12/16",
+              "queryEndDate": "2026/12/16"
             },
-            "fetched_at": "2026-12-15 19:37:58 Asia/Taipei",
+            "fetched_at": "2026-12-16 19:41:35 Asia/Taipei",
             "status": "ok",
             "http_status": 200,
-            "raw_bytes": 1220,
-            "raw_sha256": "535823620b85937aa2ae428c255ee59af1f9370a309dc1e2522c22e40f3a6665",
-            "normalized_sha256": "243174247cda33083fb986afdaaa8e83f6e6b1226c1381c93c122d50c89333be",
+            "raw_bytes": 1224,
+            "raw_sha256": "8d07bc5bef6eb8ab86cce1d2c2d2d23bdf2654e797d8d4ba323d4c5dd9756c5b",
+            "normalized_sha256": "5eabdae43e4ac6d654be80284f695b263958e72ce710cc9caea0f1688f48a30f",
             "encoding": "cp950",
             "requested_dates": [
-              "20261215"
+              "20261216"
             ],
             "observed_dates": [
-              "20261215"
+              "20261216"
             ],
             "rows": 3,
             "parse_metadata": {
@@ -74,24 +74,24 @@
     "futures_contracts": {
       "status": "ok",
       "rows": 69,
-      "latest_date": "20261215",
+      "latest_date": "20261216",
       "message": "",
       "requested_dates": [
-        "20261215"
+        "20261216"
       ],
       "observed_dates": [
-        "20261215"
+        "20261216"
       ],
       "provenance": {
         "endpoint": "https://www.taifex.com.tw/cht/3/futContractsDateDown",
         "params": {
-          "queryStartDate": "2026/12/15",
-          "queryEndDate": "2026/12/15"
+          "queryStartDate": "2026/12/16",
+          "queryEndDate": "2026/12/16"
         },
-        "fetched_at": "2026-12-15 19:37:59 Asia/Taipei",
+        "fetched_at": "2026-12-16 19:41:36 Asia/Taipei",
         "encoding": "cp950",
-        "raw_sha256": "aec632b120380000017df96d172b7bcbbbcf492ef8ce8d6de2d775620773d3d2",
-        "normalized_sha256": "423d083f710ad49b07b7bc79b53717c4a0ea6526e883c7ebbed7c28d2e7e7e01",
+        "raw_sha256": "03167fc9e2eba4fef55ad1bd69b00860250f9708a470ec1fd5bce4f42a7a358a",
+        "normalized_sha256": "98e836275393029d96d95dc81cafc73cdd67e619b989e832ff4e42a78a459645",
         "rows": 69,
         "attempt_count": 1,
         "attempts": [
@@ -100,21 +100,21 @@
             "source": "futures_contracts",
             "endpoint": "https://www.taifex.com.tw/cht/3/futContractsDateDown",
             "params": {
-              "queryStartDate": "2026/12/15",
-              "queryEndDate": "2026/12/15"
+              "queryStartDate": "2026/12/16",
+              "queryEndDate": "2026/12/16"
             },
-            "fetched_at": "2026-12-15 19:37:59 Asia/Taipei",
+            "fetched_at": "2026-12-16 19:41:36 Asia/Taipei",
             "status": "ok",
             "http_status": 200,
-            "raw_bytes": 5880,
-            "raw_sha256": "aec632b120380000017df96d172b7bcbbbcf492ef8ce8d6de2d775620773d3d2",
-            "normalized_sha256": "423d083f710ad49b07b7bc79b53717c4a0ea6526e883c7ebbed7c28d2e7e7e01",
+            "raw_bytes": 5837,
+            "raw_sha256": "03167fc9e2eba4fef55ad1bd69b00860250f9708a470ec1fd5bce4f42a7a358a",
+            "normalized_sha256": "98e836275393029d96d95dc81cafc73cdd67e619b989e832ff4e42a78a459645",
             "encoding": "cp950",
             "requested_dates": [
-              "20261215"
+              "20261216"
             ],
             "observed_dates": [
-              "20261215"
+              "20261216"
             ],
             "rows": 69,
             "parse_metadata": {
@@ -139,24 +139,24 @@
     "options_call_put": {
       "status": "ok",
       "rows": 30,
-      "latest_date": "20261215",
+      "latest_date": "20261216",
       "message": "",
       "requested_dates": [
-        "20261215"
+        "20261216"
       ],
       "observed_dates": [
-        "20261215"
+        "20261216"
       ],
       "provenance": {
         "endpoint": "https://www.taifex.com.tw/cht/3/callsAndPutsDateDown",
         "params": {
-          "queryStartDate": "2026/12/15",
-          "queryEndDate": "2026/12/15"
+          "queryStartDate": "2026/12/16",
+          "queryEndDate": "2026/12/16"
         },
-        "fetched_at": "2026-12-15 19:37:59 Asia/Taipei",
+        "fetched_at": "2026-12-16 19:41:36 Asia/Taipei",
         "encoding": "cp950",
-        "raw_sha256": "3d8b9c71da470a6ac1bb6e14c9b8e4dec77e6d9b66acb41e49af321ea0afb7d7",
-        "normalized_sha256": "94a37aedc0e60bba37f5f8e89dd69c006036a6761e4d53c911bb4b20b5baf292",
+        "raw_sha256": "cda3371baa7688cafad3d8f2a57931624877baea3db943a416a986d2a02ce50d",
+        "normalized_sha256": "24e1132feec368a87ed9664b7718c3e1a677161b66a0c131a73aa1149f257733",
         "rows": 30,
         "attempt_count": 1,
         "attempts": [
@@ -165,21 +165,21 @@
             "source": "options_call_put",
             "endpoint": "https://www.taifex.com.tw/cht/3/callsAndPutsDateDown",
             "params": {
-              "queryStartDate": "2026/12/15",
-              "queryEndDate": "2026/12/15"
+              "queryStartDate": "2026/12/16",
+              "queryEndDate": "2026/12/16"
             },
-            "fetched_at": "2026-12-15 19:37:59 Asia/Taipei",
+            "fetched_at": "2026-12-16 19:41:36 Asia/Taipei",
             "status": "ok",
             "http_status": 200,
-            "raw_bytes": 2512,
-            "raw_sha256": "3d8b9c71da470a6ac1bb6e14c9b8e4dec77e6d9b66acb41e49af321ea0afb7d7",
-            "normalized_sha256": "94a37aedc0e60bba37f5f8e89dd69c006036a6761e4d53c911bb4b20b5baf292",
+            "raw_bytes": 2492,
+            "raw_sha256": "cda3371baa7688cafad3d8f2a57931624877baea3db943a416a986d2a02ce50d",
+            "normalized_sha256": "24e1132feec368a87ed9664b7718c3e1a677161b66a0c131a73aa1149f257733",
             "encoding": "cp950",
             "requested_dates": [
-              "20261215"
+              "20261216"
             ],
             "observed_dates": [
-              "20261215"
+              "20261216"
             ],
             "rows": 30,
             "parse_metadata": {
@@ -204,24 +204,24 @@
     "put_call_ratio": {
       "status": "ok",
       "rows": 1,
-      "latest_date": "20261215",
+      "latest_date": "20261216",
       "message": "",
       "requested_dates": [
-        "20261215"
+        "20261216"
       ],
       "observed_dates": [
-        "20261215"
+        "20261216"
       ],
       "provenance": {
         "endpoint": "https://www.taifex.com.tw/cht/3/pcRatioDown",
         "params": {
-          "queryStartDate": "2026/12/15",
-          "queryEndDate": "2026/12/15"
+          "queryStartDate": "2026/12/16",
+          "queryEndDate": "2026/12/16"
         },
-        "fetched_at": "2026-12-15 19:38:01 Asia/Taipei",
+        "fetched_at": "2026-12-16 19:41:36 Asia/Taipei",
         "encoding": "cp950",
-        "raw_sha256": "71ce1168ebac71b6a902ad3b71eb344d50d2d88fc55bde665e174c993d9ed0e9",
-        "normalized_sha256": "d5773a341d47e832dadeaaad23c5a11217bbdbf80c1966b4f638acdd2dec6f02",
+        "raw_sha256": "4cdef22f50347408d720304fd14b4d523fd0e5a230bbc9c0a6a72cb0576c9d22",
+        "normalized_sha256": "6680c737835aae1861738e746c51ebe3ac3d57de144253557b12eddc8e268bdd",
         "rows": 1,
         "attempt_count": 1,
         "attempts": [
@@ -230,21 +230,21 @@
             "source": "put_call_ratio",
             "endpoint": "https://www.taifex.com.tw/cht/3/pcRatioDown",
             "params": {
-              "queryStartDate": "2026/12/15",
-              "queryEndDate": "2026/12/15"
+              "queryStartDate": "2026/12/16",
+              "queryEndDate": "2026/12/16"
             },
-            "fetched_at": "2026-12-15 19:38:01 Asia/Taipei",
+            "fetched_at": "2026-12-16 19:41:36 Asia/Taipei",
             "status": "ok",
             "http_status": 200,
-            "raw_bytes": 145,
-            "raw_sha256": "71ce1168ebac71b6a902ad3b71eb344d50d2d88fc55bde665e174c993d9ed0e9",
-            "normalized_sha256": "d5773a341d47e832dadeaaad23c5a11217bbdbf80c1966b4f638acdd2dec6f02",
+            "raw_bytes": 143,
+            "raw_sha256": "4cdef22f50347408d720304fd14b4d523fd0e5a230bbc9c0a6a72cb0576c9d22",
+            "normalized_sha256": "6680c737835aae1861738e746c51ebe3ac3d57de144253557b12eddc8e268bdd",
             "encoding": "cp950",
             "requested_dates": [
-              "20261215"
+              "20261216"
             ],
             "observed_dates": [
-              "20261215"
+              "20261216"
             ],
             "rows": 1,
             "parse_metadata": {
@@ -269,22 +269,22 @@
     "taiwan_vix": {
       "status": "ok",
       "rows": 1,
-      "latest_date": "20261215",
+      "latest_date": "20261216",
       "message": "",
       "publication_status": "reconstructed_not_as_published",
       "requested_dates": [
-        "20261215"
+        "20261216"
       ],
       "observed_dates": [
-        "20261215"
+        "20261216"
       ],
       "provenance": {
         "endpoint": "https://www.taifex.com.tw/file/taifex/Dailydownload/vix/log2data/{yyyymm}new.txt",
         "params": {
-          "start_date": "20261215",
-          "end_date": "20261215"
+          "start_date": "20261216",
+          "end_date": "20261216"
         },
-        "fetched_at": "2026-12-15 19:38:49 Asia/Taipei",
+        "fetched_at": "2026-12-16 19:41:40 Asia/Taipei",
         "source_files": [
           {
             "endpoint": "https://www.taifex.com.tw/file/taifex/Dailydownload/vix/log2data/202607new.txt",
@@ -330,12 +330,12 @@
             "endpoint": "https://www.taifex.com.tw/file/taifex/Dailydownload/vix/log2data/202612new.txt",
             "yyyymm": "202612",
             "encoding": "cp950",
-            "raw_sha256": "49da81ee2acb3810ecfff1ec6060024c0ff4ff44ee0f0647e1db6ba76b541895",
-            "normalized_sha256": "350d05982d896ca300dda49b6a85539b0968561b37b7388ec198acfd6deb9c78",
-            "rows": 11
+            "raw_sha256": "d3ce19699a62f80c500fdd320e43c612debb618489df8504c63127772cfca34b",
+            "normalized_sha256": "3189d43bb0f545fa888bba75068d51f70420021d5a885e6818aeba308705e37c",
+            "rows": 12
           }
         ],
-        "source_manifest_sha256": "8330f7d508aac695507df62248ded07374c84e4cd30ff689b8a1b84ac49dd664",
+        "source_manifest_sha256": "5fb8a9c83bab2506d57599af8c264e02e626721da007d80fdd98b64c578ac24b",
         "rows": 1,
         "publication_status": "reconstructed_not_as_published"
       }
