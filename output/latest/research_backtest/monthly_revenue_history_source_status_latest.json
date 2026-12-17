@@ -3,8 +3,8 @@
     "market": "listed",
     "source_market_name": "TWSE",
     "source_url": "https://mopsfin.twse.com.tw/opendata/t187ap05_L.csv",
-    "raw_rows": 1089,
-    "standardized_rows": 1089,
+    "raw_rows": 1090,
+    "standardized_rows": 1090,
     "status": "ok",
     "selected_columns": {
       "source_table_date": "出表日期",
@@ -43,7 +43,7 @@
       "202611"
     ],
     "source_table_dates": [
-      "20261216"
+      "20261217"
     ],
     "fetch_attempts": 3
   },
@@ -91,7 +91,7 @@
       "202611"
     ],
     "source_table_dates": [
-      "20261216"
+      "20261217"
     ],
     "fetch_attempts": 3
   }
