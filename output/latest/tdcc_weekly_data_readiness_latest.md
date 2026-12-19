@@ -1,12 +1,12 @@
 # TDCC Weekly Data Readiness
 
 - status: `pass`
-- generated_at: `2026-12-14 05:53:24 Asia/Taipei`
-- as_of_date: `20261214`
-- target_week: `20261207 ~ 20261211`
-- selected_official_date: `20261211`
-- latest_official_date: `20261211`
-- previous_official_date: `20261204`
+- generated_at: `2026-12-19 15:28:10 Asia/Taipei`
+- as_of_date: `20261219`
+- target_week: `20261214 ~ 20261218`
+- selected_official_date: `20261218`
+- latest_official_date: `20261218`
+- previous_official_date: `20261211`
 - official_date_source: `https://www.tdcc.com.tw/portal/zh/smWeb/qryStock`
 
 正式週報只能使用 target week 內由 TDCC 官方查詢頁列出的資料日期。
