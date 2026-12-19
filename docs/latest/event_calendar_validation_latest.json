@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14 06:03:17 Asia/Taipei",
+  "generated_at": "2026-12-19 08:11:11 Asia/Taipei",
   "status": "pass",
   "schema_only": false,
   "issues": [],
@@ -7,26 +7,26 @@
     "company_event_calendar": {
       "path": "data/company_calendar/company_event_calendar.csv",
       "exists": true,
-      "rows": 7126,
-      "size_bytes": 3258604
+      "rows": 7136,
+      "size_bytes": 3260427
     },
     "macro_event_calendar": {
       "path": "data/macro_events/macro_event_calendar.csv",
       "exists": true,
       "rows": 80,
-      "size_bytes": 29193
+      "size_bytes": 29191
     },
     "upcoming_company_calendar": {
       "path": "output/latest/upcoming_catalyst_calendar_latest.csv",
       "exists": true,
-      "rows": 350,
-      "size_bytes": 159127
+      "rows": 352,
+      "size_bytes": 158241
     },
     "upcoming_macro_calendar": {
       "path": "output/latest/upcoming_macro_event_calendar_latest.csv",
       "exists": true,
-      "rows": 13,
-      "size_bytes": 4757
+      "rows": 10,
+      "size_bytes": 3729
     },
     "theme_event_calendar": {
       "path": "data/theme_events/theme_event_calendar.csv",
