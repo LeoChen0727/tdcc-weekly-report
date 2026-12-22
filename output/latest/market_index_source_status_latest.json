@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-17 19:39:50 Asia/Taipei",
+  "generated_at": "2026-12-22 19:38:40 Asia/Taipei",
   "mode": "reconstructed_source_tail_gap",
-  "requested_date": "20261217",
+  "requested_date": "20261222",
   "observed_dates": {
-    "TPEX": "20261217",
-    "TWSE": "20261217"
+    "TPEX": "20261222",
+    "TWSE": "20261222"
   },
   "requested_index_codes": [
     "TPEX",
@@ -15,22 +15,22 @@
   "fallback_used": false,
   "future_rows_used": false,
   "calculation_context_max_date_by_index": {
-    "TPEX": "20261217",
-    "TWSE": "20261217"
+    "TPEX": "20261222",
+    "TWSE": "20261222"
   },
   "before_state": {
     "data/market_index_history.csv": {
       "tail_by_index": {
-        "TPEX": "20261216",
-        "TWSE": "20261216"
+        "TPEX": "20261217",
+        "TWSE": "20261217"
       },
       "future_rows": 0,
       "future_rows_sha256": "0f5570959b27bf658b75995ae74e702919cdaf85a79e5ce5fcea3cc3531cb60c"
     },
     "data/market_index_ohlc_history.csv": {
       "tail_by_index": {
-        "TPEX": "20261216",
-        "TWSE": "20261216"
+        "TPEX": "20261217",
+        "TWSE": "20261217"
       },
       "future_rows": 0,
       "future_rows_sha256": "1d1320b334317c72e6360d13460a405435f18d76914b47ff9b6390ad5c9da169"
@@ -39,16 +39,16 @@
   "after_state": {
     "data/market_index_history.csv": {
       "tail_by_index": {
-        "TPEX": "20261217",
-        "TWSE": "20261217"
+        "TPEX": "20261222",
+        "TWSE": "20261222"
       },
       "future_rows": 0,
       "future_rows_sha256": "0f5570959b27bf658b75995ae74e702919cdaf85a79e5ce5fcea3cc3531cb60c"
     },
     "data/market_index_ohlc_history.csv": {
       "tail_by_index": {
-        "TPEX": "20261217",
-        "TWSE": "20261217"
+        "TPEX": "20261222",
+        "TWSE": "20261222"
       },
       "future_rows": 0,
       "future_rows_sha256": "1d1320b334317c72e6360d13460a405435f18d76914b47ff9b6390ad5c9da169"
@@ -63,27 +63,27 @@
     {
       "endpoint": "https://www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20261201&response=json",
       "params": {},
-      "fetched_at": "2026-12-17 19:39:49 Asia/Taipei",
-      "raw_sha256": "f669c1f4d770fe4c0032d8349b470357841f3e9599bd8f3edfab9087abc453b7",
-      "normalized_sha256": "8a9a0850c25db22d497c6c82e67c0d3b26eb1caaf1f80cde443fa880417c3842"
+      "fetched_at": "2026-12-22 19:38:31 Asia/Taipei",
+      "raw_sha256": "a992f6a34f709292b9773d83a81adc8af2a1485fe5b824997e11e0a37029c0c8",
+      "normalized_sha256": "ecddc889b94deec42e807376f99335761216a3eeae56fb0ee1b87c40fa247a5d"
     },
     {
       "endpoint": "https://www.tpex.org.tw/www/zh-tw/indexInfo/inx?date=115/12&response=json",
       "params": {},
-      "fetched_at": "2026-12-17 19:39:49 Asia/Taipei",
-      "raw_sha256": "937eae03c652c24beea25c582a8b8f3f69b9d1d047bd381c76a932d25208fe2f",
-      "normalized_sha256": "6e55d83d4fb016842fc69935ab00dd8e2710a1d456217180c14ed3f11d3f5499"
+      "fetched_at": "2026-12-22 19:38:40 Asia/Taipei",
+      "raw_sha256": "8a2a3ca747dc59640d5f1639cb1a1230f9f539333bbdb7bbc31c1a7e3b44920a",
+      "normalized_sha256": "3eb63b2ee1db3507d12fd0a4bebe1c5898b25bbfabc70bb70524aee34952084a"
     },
     {
       "endpoint": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261201&response=json",
       "params": {},
-      "fetched_at": "2026-12-17 19:39:50 Asia/Taipei",
-      "raw_sha256": "91bac2a5301194a180d488ae272cfd42af5dd8a93313746ed2be3873be3c73fa",
-      "normalized_sha256": "81192e0169a177601ace1ccc719159e8d4aae2dcd379e87c5fa6f4b55ba06d5d"
+      "fetched_at": "2026-12-22 19:38:40 Asia/Taipei",
+      "raw_sha256": "3a6f4d5d046b530d0a8b47e7abea003c527d29f8565dd7a17425ea33f11064e1",
+      "normalized_sha256": "df6397889c4b2d1ea5e815aaf7224472b85f606a5792f2b4df24181acf66d291"
     }
   ],
   "outputs": {
-    "data/market_index_history.csv": "d0c6710fb651023d393006969053cf743bf9aeba31bac09720ee724412412e68",
-    "data/market_index_ohlc_history.csv": "165227e61265b6432006bd9bb8fa2c7ec859e799bb0880307f221c379487e0ba"
+    "data/market_index_history.csv": "b81513fda6cc1ab15ef8e54edb1444a5d21b3514431434076b7bf4f13bdfd3bd",
+    "data/market_index_ohlc_history.csv": "456a7b078ad949dcc458c70140ec6ad73fcb23460861dd5cbfaad6462fbd309d"
   }
 }
