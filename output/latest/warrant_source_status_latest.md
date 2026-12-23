@@ -1,9 +1,9 @@
 # Warrant Source Status
 
-- generated_at: `2026-12-22 19:34:13 Asia/Taipei`
+- generated_at: `2026-12-23 19:35:58 Asia/Taipei`
 - status: `ok`
-- requested_date: `20261222`
-- data_date: `20261222`
+- requested_date: `20261223`
+- data_date: `20261223`
 - consecutive_unavailable_trading_days: `0`
 - max_warning_days: `2`
 - hard_fail_after_days: `3`
@@ -11,7 +11,7 @@
 - warrant_pdf_visibility: `visible`
 - model_effect_allowed: `True`
 - pdf_effect_allowed: `True`
-- final_rows: `41299`
-- mapping_rows: `41351`
-- quote_rows: `41299`
+- final_rows: `41422`
+- mapping_rows: `41474`
+- quote_rows: `41422`
 - note: current-date stock-level warrant data is usable
