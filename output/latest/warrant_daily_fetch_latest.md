@@ -1,18 +1,18 @@
 # 官方權證每日資料抓取狀態
 
-- 產生時間：`2026-12-23 19:35:58 Asia/Taipei`
-- 資料日期：`20261223`
+- 產生時間：`2026-12-24 19:33:50 Asia/Taipei`
+- 資料日期：`20261224`
 - 輸出檔：`output/latest/warrant_daily_raw_latest.csv`
-- 權證對照表筆數：`41474`
-- 權證成交行情筆數：`41422`
-- 最終可彙總筆數：`41422`
+- 權證對照表筆數：`41249`
+- 權證成交行情筆數：`41196`
+- 最終可彙總筆數：`41196`
 - debug：`output/debug/warrant_fetch_debug_latest.md`
 
 ## Fetch logs
 
-- ok source=TWSE_MI_INDEX_0999_JSON, status=200, tables=2, url=https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261223&type=0999&response=json
-- failed source=TWSE_MI_INDEX_0999_CSV, error=ReadTimeout: HTTPSConnectionPool(host='www.twse.com.tw', port=443): Read timed out. (read timeout=20.0), url=https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261223&type=0999&response=csv
-- ok source=TWSE_MI_INDEX_0999P_JSON, status=200, tables=2, url=https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261223&type=0999P&response=json
-- failed source=TWSE_MI_INDEX_0999P_CSV, error=ReadTimeout: HTTPSConnectionPool(host='www.twse.com.tw', port=443): Read timed out. (read timeout=20.0), url=https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261223&type=0999P&response=csv
-- ok source=TWSE_WARRANT_STOCK_JSON, status=200, tables=2, url=https://www.twse.com.tw/rwd/zh/stock/warrantStock?date=20261223&response=json
-- ok source=TWSE_WARRANT_STOCK_CSV, status=200, tables=2, url=https://www.twse.com.tw/rwd/zh/stock/warrantStock?date=20261223&response=csv
+- ok source=TWSE_MI_INDEX_0999_JSON, status=200, tables=2, url=https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261224&type=0999&response=json
+- ok source=TWSE_MI_INDEX_0999_CSV, status=200, tables=2, url=https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261224&type=0999&response=csv
+- ok source=TWSE_MI_INDEX_0999P_JSON, status=200, tables=2, url=https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261224&type=0999P&response=json
+- ok source=TWSE_MI_INDEX_0999P_CSV, status=200, tables=2, url=https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261224&type=0999P&response=csv
+- ok source=TWSE_WARRANT_STOCK_JSON, status=200, tables=2, url=https://www.twse.com.tw/rwd/zh/stock/warrantStock?date=20261224&response=json
+- ok source=TWSE_WARRANT_STOCK_CSV, status=200, tables=2, url=https://www.twse.com.tw/rwd/zh/stock/warrantStock?date=20261224&response=csv
