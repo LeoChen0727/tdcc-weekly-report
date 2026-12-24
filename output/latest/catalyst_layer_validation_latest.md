@@ -1,6 +1,6 @@
 # Catalyst Layer Validation
 
-- generated_at: `2026-12-14 06:03:17 Asia/Taipei`
+- generated_at: `2026-12-24 18:14:32 Asia/Taipei`
 - status: `pass`
 - schema_only: `True`
 - all_candidates_rows: ``
@@ -14,7 +14,7 @@
 |---|---:|
 | theme_event_calendar | 1 |
 | company_theme_mapping | 28 |
-| quarterly_catalyst | 4442 |
-| event_catalyst_log | 4787 |
+| quarterly_catalyst | 4446 |
+| event_catalyst_log | 4812 |
 
 No validation errors.
