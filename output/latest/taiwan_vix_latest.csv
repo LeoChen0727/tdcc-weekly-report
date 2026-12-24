@@ -1,5 +1,4 @@
 date,taiwan_vix,source,vix_return_5d,vix_return_10d,vix_return_20d
-20260623,39.32,https://www.taifex.com.tw/file/taifex/Dailydownload/vix/log2data/202606new.txt,-1.650825412706347,-7.000946073793757,
 20260624,40.92,https://www.taifex.com.tw/file/taifex/Dailydownload/vix/log2data/202606new.txt,4.334523202447738,5.873221216041413,
 20260625,40.31,https://www.taifex.com.tw/file/taifex/Dailydownload/vix/log2data/202606new.txt,6.696664902064597,-8.219489981785067,
 20260626,44.01,https://www.taifex.com.tw/file/taifex/Dailydownload/vix/log2data/202606new.txt,16.30549682875262,0.9866911427260261,
@@ -103,3 +102,4 @@ date,taiwan_vix,source,vix_return_5d,vix_return_10d,vix_return_20d
 20261217,37.6,https://www.taifex.com.tw/file/taifex/Dailydownload/vix/log2data/202612new.txt,-7.320680305644567,-5.905905905905906,-23.685812867870915
 20261222,37.44,https://www.taifex.com.tw/file/taifex/Dailydownload/vix/log2data/202612new.txt,-7.532724129414681,-13.752591568762963,43.613348676639795
 20261223,39.16,https://www.taifex.com.tw/file/taifex/Dailydownload/vix/log2data/202612new.txt,0.1534526854219731,-8.053533693355263,-32.807137954701446
+20261224,37.89,https://www.taifex.com.tw/file/taifex/Dailydownload/vix/log2data/202612new.txt,0.7712765957446743,-6.6058664037466075,-31.333816600217467
