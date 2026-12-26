@@ -1,15 +1,14 @@
 {
   "status": "pass",
-  "generated_at": "2026-12-19 15:28:10 Asia/Taipei",
-  "as_of_date": "20261219",
+  "generated_at": "2026-12-26 15:29:27 Asia/Taipei",
+  "as_of_date": "20261226",
   "timezone": "Asia/Taipei",
-  "target_week_start": "20261214",
-  "target_week_end": "20261218",
-  "selected_official_date": "20261218",
-  "latest_official_date": "20261218",
-  "previous_official_date": "20261211",
+  "target_week_start": "20261221",
+  "target_week_end": "20261225",
+  "selected_official_date": "20261224",
+  "latest_official_date": "20261224",
+  "previous_official_date": "20261218",
   "official_dates": [
-    "20251219",
     "20251226",
     "20260102",
     "20260109",
@@ -60,7 +59,8 @@
     "20261127",
     "20261204",
     "20261211",
-    "20261218"
+    "20261218",
+    "20261224"
   ],
   "official_date_source": "https://www.tdcc.com.tw/portal/zh/smWeb/qryStock",
   "date_contract": "official_tdcc_query_form_date_within_target_report_week"
