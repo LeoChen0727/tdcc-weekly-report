@@ -1,45 +1,45 @@
 {
   "attempts": [
     {
-      "date": "20261229",
+      "date": "20261230",
       "full_market_ok": true,
-      "total_rows": 2145,
+      "total_rows": 2121,
       "tpex_ok": true,
-      "tpex_rows": 895,
+      "tpex_rows": 880,
       "twse_ok": true,
-      "twse_rows": 1250,
-      "universe_rows": 2137
+      "twse_rows": 1241,
+      "universe_rows": 2145
     }
   ],
   "data_quality_note": "",
-  "fetch_markdown_bytes": 2049,
+  "fetch_markdown_bytes": 2159,
   "fetch_markdown_path": "output/latest/official_price_fetch_latest.md",
-  "fetch_markdown_sha256": "cbfdcf7cb9006d5926c1214d945947558fe295574fbd16bded038b54d752dd6f",
+  "fetch_markdown_sha256": "ec9b97b452a405431997fbed1d3fe23cdc75061d5a0d5faa7e5a3db87f73e486",
   "full_market_ok": true,
-  "generated_at": "2026-12-29 19:30:17 Asia/Taipei",
+  "generated_at": "2026-12-30 19:34:20 Asia/Taipei",
   "is_target_date": true,
-  "latest_price_bytes": 203535,
+  "latest_price_bytes": 201108,
   "latest_price_path": "output/latest/official_daily_price_latest.csv",
-  "latest_price_sha256": "31925805056e7081d1035d8c28787986567cf31a532b57d4070c52bb69cc783a",
+  "latest_price_sha256": "72a4e70168f8724824cfa34577e77b592c6954502d0483624d209e3485953cc4",
   "market_same_ratios": {
-    "TPEx": 0.0,
+    "TPEx": 0.001152073732718894,
     "TWSE": 0.0
   },
   "paths": {
-    "dated_alt_csv": "data/daily_price/daily_price_20261229.csv",
-    "dated_csv": "data/daily_price/20261229.csv",
+    "dated_alt_csv": "data/daily_price/daily_price_20261230.csv",
+    "dated_csv": "data/daily_price/20261230.csv",
     "latest_csv": "output/latest/official_daily_price_latest.csv"
   },
-  "price_bytes": 203535,
-  "price_path": "data/daily_price/daily_price_20261229.csv",
-  "price_sha256": "31925805056e7081d1035d8c28787986567cf31a532b57d4070c52bb69cc783a",
+  "price_bytes": 201108,
+  "price_path": "data/daily_price/daily_price_20261230.csv",
+  "price_sha256": "72a4e70168f8724824cfa34577e77b592c6954502d0483624d209e3485953cc4",
   "reason": "成功取得目標日 TWSE + TPEx 官方日線資料。",
   "result": "success_target_full_market",
-  "saved_price_date": "20261229",
+  "saved_price_date": "20261230",
   "stale_market_rows": 0,
   "stale_markets": [],
-  "target_date": "20261229",
-  "total_rows": 2145,
-  "tpex_rows": 895,
-  "twse_rows": 1250
+  "target_date": "20261230",
+  "total_rows": 2121,
+  "tpex_rows": 880,
+  "twse_rows": 1241
 }
